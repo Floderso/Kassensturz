@@ -201,6 +201,7 @@ html:has(.rechner) { scroll-padding-top: calc(11 * var(--u)); }
 /* ── Textseite ────────────────────────────────────────────────── */
 .ist-text h2 { font-size: var(--fs-mittel); font-weight: 800; margin-top: calc(4 * var(--u)); margin-bottom: 4px; }
 .ist-text h2:first-child { margin-top: 0; }
+.ist-text h3 { font-size: var(--fs-text); font-weight: 700; margin-top: calc(2 * var(--u)); }
 .ist-text p + p { margin-top: var(--u); }
 
 @media (forced-colors: active) {
