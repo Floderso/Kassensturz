@@ -2,958 +2,752 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Simuliere das deutsche Steuersystem: Verschiebe Regler für Einkommensteuer, MwSt und CO₂-Steuer und sieh live, wer gewinnt und wer verliert. Daten aus Bundeshaushalt 2026 und SOEP.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kassensturz – Steuerreform durchrechnen: Wer gewinnt, wer verliert?</title>
+<meta name="description" content="Dreh an Einkommensteuer, Mehrwertsteuer, CO₂-Preis und Sozialabgaben und sieh sofort, welche Haushalte gewinnen, welche verlieren und was das für die Staatskasse 2026 heißt. Parteiunabhängig, ohne Anmeldung.">
 <meta name="robots" content="index, follow">
-<meta name="author" content="Kassensturz">
+<meta name="theme-color" content="#7CC0EA">
 <link rel="canonical" href="https://kassensturz.org/">
-<meta property="og:title" content="Das große Haushaltsspiel – Bundeshaushalt 2026 simulieren">
-<meta property="og:description" content="Verschiebe Regler für Steuern und sieh live, wer gewinnt und wer verliert. Datenbasiert mit echten Zahlen aus Bundeshaushalt 2026 und SOEP.">
+<meta property="og:title" content="Kassensturz – Wer gewinnt, wer verliert bei einer Steuerreform?">
+<meta property="og:description" content="Regler drehen und sofort sehen, wer gewinnt, wer verliert und was es die Staatskasse 2026 kostet. Mit echten Zahlen aus Bundeshaushalt und SOEP.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kassensturz.org/">
-<meta property="og:image" content="https://kassensturz.org/docs/haushaltsspiel_screenshot.png">
-<meta property="og:image:width" content="2880">
-<meta property="og:image:height" content="1800">
+<meta property="og:image" content="https://kassensturz.org/bilder/og-startseite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kassensturz: Wer gewinnt, wer verliert? Steuerreform für 12 Einkommensgruppen selbst durchrechnen.">
 <meta property="og:site_name" content="Kassensturz">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Das große Haushaltsspiel – Bundeshaushalt 2026 simulieren">
-<meta name="twitter:description" content="Verschiebe Regler für Steuern und sieh live, wer gewinnt und wer verliert. Datenbasiert mit echten Zahlen aus Bundeshaushalt 2026.">
-<meta name="twitter:image" content="https://kassensturz.org/docs/haushaltsspiel_screenshot.png">
-<title>Das große Haushaltsspiel – Bundeshaushalt 2026 simulieren | Kassensturz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237CC0EA'/%3E%3Crect x='15' y='4' width='2' height='24' fill='%230F2C45'/%3E%3Crect x='17' y='8' width='10' height='5' fill='%231F7A4A'/%3E%3Crect x='17' y='15' width='6' height='5' fill='%231F7A4A'/%3E%3Crect x='7' y='22' width='8' height='5' fill='%23D9741C'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/start.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Das große Haushaltsspiel",
-  "description": "Interaktive Simulation des deutschen Steuersystems mit echten Daten aus Bundeshaushalt 2026 und SOEP.",
+  "name": "Kassensturz",
+  "description": "Steuerreformen durchrechnen: wer gewinnt, wer verliert, was es die Staatskasse kostet. Mit Daten aus Bundeshaushalt 2026 und SOEP.",
   "url": "https://kassensturz.org/",
   "applicationCategory": "EducationalApplication",
   "inLanguage": "de",
   "isAccessibleForFree": true,
   "operatingSystem": "Web",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-  "provider": {"@type": "Organization", "name": "Kassensturz", "url": "https://kassensturz.org"}
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Kassensturz",
-  "url": "https://kassensturz.org",
-  "description": "Interaktive Simulatoren für Deutschlands Steuersystem, Bundeshaushalt und Mikroökonomie.",
-  "inLanguage": "de",
-  "publisher": {"@type": "Organization", "name": "Kassensturz", "url": "https://kassensturz.org"}
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Kassensturz",
-  "url": "https://kassensturz.org",
-  "description": "Datenbasierte Plattform für interaktive Steuer- und Haushaltssimulationen. Deutschland 2026. Privates Bildungsprojekt, parteiunabhängig und ohne Förderung.",
-  "inLanguage": "de",
-  "founder": {"@type": "Person", "name": "Florian Aram Feuerriegel"},
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Kostenlose Tools",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "WebApplication", "name": "Das große Haushaltsspiel", "url": "https://kassensturz.org/"}},
-      {"@type": "Offer", "itemOffered": {"@type": "WebApplication", "name": "Finanztools", "url": "https://kassensturz.org/finanz.html"}},
-      {"@type": "Offer", "itemOffered": {"@type": "WebApplication", "name": "Mikrolabor", "url": "https://kassensturz.org/mikro.html"}}
-    ]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Dataset",
-  "name": "Kassensturz Haushaltsdaten Deutschland 2026",
-  "description": "Einkommensdezile, Staatsausgaben, Steueraufkommen und Makrodaten für Deutschland 2026. Basis: SOEP v40, Bundeshaushalt 2026, Destatis.",
-  "url": "https://kassensturz.org/data.json",
-  "license": "https://creativecommons.org/licenses/by/4.0/",
-  "inLanguage": "de",
-  "temporalCoverage": "2026",
-  "spatialCoverage": "Deutschland",
-  "creator": {"@type": "Organization", "name": "Kassensturz", "url": "https://kassensturz.org"},
-  "distribution": {
-    "@type": "DataDownload",
-    "encodingFormat": "application/json",
-    "contentUrl": "https://kassensturz.org/data.json"
-  },
-  "isBasedOn": [
-    {"@type": "CreativeWork", "name": "Bundeshaushalt 2026", "publisher": "Bundesministerium der Finanzen"},
-    {"@type": "CreativeWork", "name": "SOEP v40", "publisher": "DIW Berlin"},
-    {"@type": "CreativeWork", "name": "Mikrozensus 2024", "publisher": "Destatis"}
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Wie viel Einkommensteuer zahlt man in Deutschland?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Der Grundfreibetrag liegt 2026 bei 12.348 €. Darüber greift ein Eingangssteuersatz von 14 %, der progressiv bis zum Spitzensteuersatz von 42 % (ab 69.879 €) steigt. Der Reichensteuersatz von 45 % gilt ab 277.826 €. Kassensturz simuliert die Auswirkungen aller Sätze auf alle Einkommensdezile."}
-    },
-    {
-      "@type": "Question",
-      "name": "Wie hoch ist das Staatsdefizit Deutschland 2026?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Die Gesamtausgaben des deutschen Staates betragen 2026 rund 1.888 Mrd. €. Die Neuverschuldung des Bundes liegt 2026 bei ca. 98 Mrd. € (ohne Sondervermögen) bzw. ca. 180 Mrd. € (inkl. Sondervermögen für Infrastruktur/Verteidigung). Im Kassensturz-Simulator können Nutzer eigene Steuerszenarien durchspielen, die das Defizit verringern oder erhöhen."}
-    },
-    {
-      "@type": "Question",
-      "name": "Was würde eine Vermögenssteuer in Deutschland einbringen?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Bei einem steuerpflichtigen Vermögen über 2 Mio. € von ca. 3.500 Mrd. € würde ein Satz von 1 % jährlich rund 35 Mrd. € einbringen. Der Kassensturz-Simulator berechnet verschiedene Szenarien mit unterschiedlichen Freibeträgen und Steuersätzen."}
-    },
-    {
-      "@type": "Question",
-      "name": "Wie wirkt die CO₂-Steuer auf unterschiedliche Einkommensgruppen?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Die CO₂-Steuer (BEHG) ist regressiv: Niedrigeinkommensbezieher geben einen höheren Anteil ihres Einkommens für Energie aus. Der Kassensturz-Simulator zeigt die Nettobelastung aller 12 Einkommensdezile und ermöglicht den Vergleich mit Entlastungsmaßnahmen wie dem Klimageld."}
-    },
-    {
-      "@type": "Question",
-      "name": "Wie ungleich ist die Einkommensverteilung in Deutschland?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Der Gini-Koeffizient für Markteinkommen liegt in Deutschland bei ca. 0,50, nach Steuern und Transfers bei ca. 0,29 (SOEP v40, 2024). Das oberste Dezil (D10) hat ein Bruttoeinkommen ab ca. 125.000 €/Jahr, das Top-1-%-Segment ab ca. 277.000 €."}
-    },
-    {
-      "@type": "Question",
-      "name": "Was kostet die Rente den deutschen Staat?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Die Rentenversicherung hat 2026 Gesamtausgaben von geschätzt ca. 449 Mrd. €, davon trägt der Bund einen Zuschuss von rund 127,8 Mrd. €. Im Kassensturz-Simulator können Beitragssätze und Rentenniveau simuliert werden."}
-    }
-  ]
-}
-</script>
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/haushaltsspiel.css">
+<script type="module" src="js/start.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-<nav class="site-nav-bar">
-  <div class="site-nav-bar-inner">
-    <a href="index.html" class="nav-logo">Kassensturz</a>
-    <a href="index.html" class="nav-link active">Haushaltsspiel</a>
-    <a href="finanz.html" class="nav-link">Finanztools</a>
-    <a href="mikro.html" class="nav-link">Mikrolabor</a>
-    <a href="quellen.html" class="nav-link">Quellen</a>
-    <a href="impressum.html" class="nav-link">Impressum</a>
+<a class="springen" href="#inhalt">Zum Ergebnis springen</a>
+<a class="springen" href="#schublade">Zu den Reglern springen</a>
+
+<header class="band">
+  <div class="band-zeile">
+    <a class="marke" href="./">Kassensturz</a>
+    <button type="button" class="knopf-rand" id="teilen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 4.5h2V15h-2z"/><path d="M12 1.6l5.2 5.2-1.4 1.4L12 4.4 8.2 8.2 6.8 6.8z"/><path d="M4 11h4v2H6v7h12v-7h-2v-2h4v11H4z"/></svg>Teilen</button>
   </div>
-</nav>
-
-<div class="wrap">
-
-<header>
-  <h1>Das <em>große</em> Haushaltsspiel</h1>
-  <p class="subtitle">Datenbasierte Simulation des deutschen Steuersystems · Bundeshaushalt 2026 · SOEP</p>
+  <div class="kasse">
+    <p class="kasse-titel">Staatskasse 2026: Einnahmen minus Ausgaben</p>
+    <p class="kasse-zahl" id="kasse-zahl">−119,1 Mrd. €</p>
+    <p class="kasse-zeile" id="kasse-zeile">So steht es heute · Defizit 2,58 % des BIP</p>
+  </div>
 </header>
 
-<div class="layout">
+<div class="geruest">
+  <main class="inhalt" id="inhalt" tabindex="-1">
+    <section aria-labelledby="t-achse">
+      <div class="achse-kopf">
+        <h1 id="t-achse">Wer gewinnt, wer verliert</h1>
+        <p class="unterzeile" id="unterzeile">Netto mehr oder weniger pro Haushalt und Jahr</p>
+      </div>
 
-  <!-- MOBILE TOGGLE (nur auf kleinen Screens sichtbar) -->
-  <button class="mobile-toggle" id="mobile-toggle-btn" type="button" aria-expanded="true" aria-controls="controls-sidebar">
-    <span id="mobile-toggle-label">Regler ausblenden</span>
-    <span style="font-size:16px" id="mobile-toggle-icon">−</span>
+      <p class="hinweis" id="hinweis" hidden></p>
+      <div class="status" id="status">
+        <div id="status-leer">
+          <p><b>Noch nichts geändert.</b> Dreh an einem Regler oder wähl ein <button type="button" class="knopf-inline" id="zu-paketen">Reformpaket</button>.</p>
+        </div>
+        <div class="status-geaendert" id="status-geaendert" hidden>
+          <p><span class="status-name" id="status-name">Deine Reform</span> · <span id="status-zahl">1 Änderung</span><span class="breit-text"> gegenüber Status quo 2026</span></p>
+          <button type="button" class="knopf-text" id="zuruecksetzen" aria-label="Alles zurücksetzen auf Status quo 2026"><span class="breit-text">Alles zurücksetzen</span><span class="schmal-text">Zurücksetzen</span></button>
+        </div>
+      </div>
+
+      <div class="spalten">
+        <span aria-hidden="true">Brutto im Jahr</span>
+        <div class="umschalter" role="radiogroup" aria-label="Änderung anzeigen in">
+          <button type="button" role="radio" aria-checked="true" data-mass="euro">Euro</button>
+          <button type="button" role="radio" aria-checked="false" data-mass="prozent" tabindex="-1">Prozent</button>
+        </div>
+      </div>
+      <ol class="achse" id="achse" aria-label="Änderung je Einkommensgruppe, sortiert vom niedrigsten zum höchsten Einkommen">
+<li class="gruppe" data-i="0">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-0">
+    <span class="gruppe-name">14.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
   </button>
+  <div class="steckbrief" id="steckbrief-0" hidden></div>
+</li>
+<li class="gruppe" data-i="1">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-1">
+    <span class="gruppe-name">21.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-1" hidden></div>
+</li>
+<li class="gruppe" data-i="2">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-2">
+    <span class="gruppe-name">27.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-2" hidden></div>
+</li>
+<li class="gruppe" data-i="3">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-3">
+    <span class="gruppe-name">33.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-3" hidden></div>
+</li>
+<li class="gruppe" data-i="4">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-4">
+    <span class="gruppe-name">40.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-4" hidden></div>
+</li>
+<li class="gruppe" data-i="5">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-5">
+    <span class="gruppe-name">48.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-5" hidden></div>
+</li>
+<li class="gruppe" data-i="6">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-6">
+    <span class="gruppe-name">58.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-6" hidden></div>
+</li>
+<li class="gruppe" data-i="7">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-7">
+    <span class="gruppe-name">72.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-7" hidden></div>
+</li>
+<li class="gruppe" data-i="8">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-8">
+    <span class="gruppe-name">95.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-8" hidden></div>
+</li>
+<li class="gruppe" data-i="9">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-9">
+    <span class="gruppe-name">125.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-9" hidden></div>
+</li>
+<li class="gruppe" data-i="10">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-10">
+    <span class="gruppe-name">220.000 €</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-10" hidden></div>
+</li>
+<li class="gruppe" data-i="11">
+  <button type="button" class="gruppe-knopf" aria-expanded="false" aria-controls="steckbrief-11">
+    <span class="gruppe-name">Top 1 %</span>
+    <span class="bahn" aria-hidden="true"><i class="geist" hidden></i><i class="balken"></i><i class="bruch"></i></span>
+    <span class="gruppe-betrag ist-null">±0 €</span>
+  </button>
+  <div class="steckbrief" id="steckbrief-11" hidden></div>
+</li>
+      </ol>
+      <div class="skala" aria-hidden="true"><span></span><span class="skala-werte"><span id="skala-min">−500 €</span><span>0</span><span id="skala-max">+500 €</span></span><span></span></div>
+      <div class="legende" aria-hidden="true">
+        <span><i class="l-plus"></i>mehr netto</span>
+        <span><i class="l-minus"></i>weniger netto</span>
+        <span id="legende-geist" hidden><i class="l-geist"></i>Fassung A</span>
+      </div>
+      <p class="fussnote">Netto heißt hier: nach Einkommensteuer, Sozialabgaben, Mehrwertsteuer und CO₂-Preis, mit Transfers.</p>
+    </section>
+  </main>
 
-  <!-- ============ CONTROLS ============ -->
-  <aside class="controls" id="controls-sidebar">
-
-    <!-- SIDEBAR HEAD -->
-    <div class="sidebar-head">
-      <div class="sidebar-eyebrow">Steuer-Simulator</div>
-      <div class="sidebar-title">Dein Haushalt</div>
-      <div class="sidebar-desc">Verschiebe die Regler und beobachte live die Auswirkungen auf Staatsfinanzen und Verteilung.</div>
-    </div>
-
-    <details class="sidebar-collapsible">
-      <summary class="sidebar-collapsible-summary">Szenarien</summary>
-      <div class="preset-group">
-        <div class="preset-buttons" id="presets">
-          <button data-preset="status_quo" class="active">Status&nbsp;Quo&nbsp;2025</button>
-          <button data-preset="synthetisch">Synthetisch&nbsp;Progressiv</button>
-          <button data-preset="kirchhof">Kirchhof&nbsp;Flat</button>
-          <button data-preset="radikal">Stark&nbsp;Umverteilend</button>
-          <button data-preset="simpel">5-Steuern-System</button>
-          <button data-preset="nordisch">Nordisches&nbsp;Modell</button>
-          <button data-preset="koalition27">Koalition&nbsp;2027</button>
-          <button data-preset="bge">BGE-Modell</button>
-        </div>
-      </div>
-    </details>
-
-    <!-- REFORM TOURS -->
-    <details class="sidebar-collapsible">
-      <summary class="sidebar-collapsible-summary">Reform-Tour</summary>
-      <div class="tour-buttons" style="padding:4px 0 8px;">
-        <button class="tour-btn" onclick="startTour('kirchhof')">Kirchhof-Reform (Flat Tax)</button>
-        <button class="tour-btn" onclick="startTour('skandinavisch')">Skandinavisches Modell</button>
-        <button class="tour-btn" onclick="startTour('umverteilung')">Starke Umverteilung</button>
-      </div>
-    </details>
-
-    <!-- Slider-Tipps Toggle -->
-    <div class="toggle-row" style="margin-bottom:16px;padding-top:4px;border-top:1px dashed var(--rule);">
-      <label for="toggle_slider_tips" style="font-family:'DM Mono',monospace;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);">Regler-Tipps</label>
-      <input type="checkbox" id="toggle_slider_tips" checked>
-    </div>
-
-    <!-- Einkommensteuer -->
-    <div class="mod-section ctrl-box" data-mod="est" data-mod-type="control" style="--box-accent:#C2410C">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head" data-toggle aria-expanded="true">Einkommensteuer <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="slider-row">
-        <label for="freibetrag">Grundfreibetrag <span class="value" id="v_freibetrag"></span></label>
-        <div class="slider-track" data-accent="#C2410C"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="freibetrag" min="0" max="30000" step="4" data-tastenschritt="500" value="12348"></div>
-      </div>
-      <div class="slider-row">
-        <label for="eingang">Eingangssteuersatz <span class="value" id="v_eingang"></span></label>
-        <div class="slider-track" data-accent="#C2410C"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="eingang" min="0" max="30" step="1" value="14"></div>
-      </div>
-      <div class="slider-row">
-        <label for="satz_z4">Satz Proportionalzone <span class="value" id="v_satz_z4"></span></label>
-        <div class="slider-track" data-accent="#C2410C"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="satz_z4" min="10" max="70" step="0.1" data-tastenschritt="1" value="42"></div>
-      </div>
-      <div class="slider-row">
-        <label for="spitze">Spitzensteuersatz <span class="value" id="v_spitze"></span></label>
-        <div class="slider-track" data-accent="#C2410C"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="spitze" min="25" max="70" step="1" value="45"></div>
-      </div>
-      <div class="slider-row">
-        <label for="grenze">Einkommen ab Spitzensatz <span class="value" id="v_grenze"></span></label>
-        <div class="slider-track" data-accent="#C2410C"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="grenze" min="50000" max="500000" step="1" data-tastenschritt="10000" value="277826"></div>
-      </div>
-      <div class="toggle-row">
-        <label for="synthetisch">Kapital wie Arbeit besteuern</label>
-        <input type="checkbox" id="synthetisch">
-      </div>
-      <div class="slider-row" id="row_abgeltung">
-        <label for="abgeltung">Abgeltungsteuer (bei dual) <span class="value" id="v_abgeltung"></span></label>
-        <div class="slider-track" data-accent="#C2410C"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="abgeltung" min="0" max="50" step="1" value="25"></div>
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <!-- Unternehmen -->
-    <div class="mod-section ctrl-box" data-mod="kst" data-mod-type="control" style="--box-accent:#1D4ED8">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head" data-toggle aria-expanded="true">Unternehmen <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="slider-row">
-        <label for="kst">Körperschaftsteuer <span class="value" id="v_kst"></span></label>
-        <div class="slider-track" data-accent="#1D4ED8"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="kst" min="0" max="35" step="1" value="15"></div>
-      </div>
-      <div class="slider-row">
-        <label for="gewst">Gewerbesteuer (Durchschnitt) <span class="value" id="v_gewst"></span></label>
-        <div class="slider-track" data-accent="#1D4ED8"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="gewst" min="0" max="20" step="1" value="14"></div>
-      </div>
-      <div class="toggle-row">
-        <label for="gewst_aus">Gewerbesteuer abschaffen</label>
-        <input type="checkbox" id="gewst_aus">
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <!-- Mehrwertsteuer -->
-    <div class="mod-section ctrl-box" data-mod="mwst" data-mod-type="control" style="--box-accent:#7C3AED">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head" data-toggle aria-expanded="true">Mehrwertsteuer <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="slider-row">
-        <label for="mwst">Regelsatz <span class="value" id="v_mwst"></span></label>
-        <div class="slider-track" data-accent="#7C3AED"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="mwst" min="0" max="30" step="1" value="19"></div>
-      </div>
-      <div class="slider-row">
-        <label for="mwst_erm">Ermäßigter Satz <span class="value" id="v_mwst_erm"></span></label>
-        <div class="slider-track" data-accent="#7C3AED"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="mwst_erm" min="0" max="19" step="1" value="7"></div>
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <!-- CO2 & Klima -->
-    <div class="mod-section ctrl-box" data-mod="co2" data-mod-type="control" style="--box-accent:#166534">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head" data-toggle aria-expanded="true">CO₂-Steuer · Klimageld <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="slider-row">
-        <label for="co2">CO₂-Preis <span class="value" id="v_co2"></span></label>
-        <div class="slider-track" data-accent="#166534"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="co2" min="0" max="300" step="5" value="65"></div>
-      </div>
-      <div class="toggle-row">
-        <label for="klimageld">Klimageld pro Kopf zurück</label>
-        <input type="checkbox" id="klimageld">
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <!-- Vermögen & Erbschaft -->
-    <div class="mod-section ctrl-box" data-mod="verm" data-mod-type="control" style="display:none;--box-accent:#B45309">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head" data-toggle aria-expanded="true">Vermögen · Erbschaft <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="slider-row">
-        <label for="erb">Erbschaftsteuer (Spitzensatz) <span class="value" id="v_erb"></span></label>
-        <div class="slider-track" data-accent="#B45309"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="erb" min="0" max="70" step="1" value="20"></div>
-      </div>
-      <div class="toggle-row">
-        <label for="betriebs">Betriebsvermögen-Ausnahme</label>
-        <input type="checkbox" id="betriebs" checked>
-      </div>
-      <div class="slider-row">
-        <label for="boden">Bodenwertsteuer <span class="value" id="v_boden"></span></label>
-        <div class="slider-track" data-accent="#B45309"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="boden" min="0" max="3" step="0.1" value="0.4"></div>
-      </div>
-      <div class="slider-row">
-        <label for="verm">Vermögensteuer (ab 2 Mio) <span class="value" id="v_verm"></span></label>
-        <div class="slider-track" data-accent="#B45309"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="verm" min="0" max="3" step="0.1" value="0"></div>
-      </div>
-      <div class="slider-row">
-        <label for="zucman">Mindeststeuer Top 1 % (Vermögen) <span class="value" id="v_zucman"></span></label>
-        <div class="slider-track" data-accent="#B45309"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="zucman" min="0" max="3" step="0.1" value="0"></div>
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <!-- Sozialversicherung -->
-    <div class="mod-section ctrl-box" data-mod="sv" data-mod-type="control" style="display:none;--box-accent:#0F766E">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head" data-toggle aria-expanded="true">Sozialversicherung <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="slider-row">
-        <label for="rv">Rente (AN+AG) <span class="value" id="v_rv"></span></label>
-        <div class="slider-track" data-accent="#0F766E"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="rv" min="10" max="30" step="0.1" value="18.6"></div>
-      </div>
-      <div class="slider-row">
-        <label for="kv">Krankenversicherung <span class="value" id="v_kv"></span></label>
-        <div class="slider-track" data-accent="#0F766E"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="kv" min="8" max="25" step="0.1" value="17.5"></div>
-      </div>
-      <div class="slider-row">
-        <label for="alpf">Arbeitslosen+Pflege <span class="value" id="v_alpf"></span></label>
-        <div class="slider-track" data-accent="#0F766E"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="alpf" min="2" max="10" step="0.1" value="6.2"></div>
-      </div>
-      <div class="slider-row">
-        <label for="bbg">Beitr.-Bemessungsgrenze <span class="value" id="v_bbg"></span></label>
-        <div class="slider-track" data-accent="#0F766E"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="bbg" min="40000" max="160000" step="50" data-tastenschritt="5000" value="101400"></div>
-      </div>
-      <div class="toggle-row">
-        <label for="buergerv">Bürgerversicherung (alle zahlen)</label>
-        <input type="checkbox" id="buergerv">
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <!-- BGE -->
-    <div class="mod-section ctrl-box" data-mod="bge" data-mod-type="control" style="display:none;--box-accent:#6D28D9">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head bge-section collapsed" id="bge-section-title" data-toggle aria-expanded="false">BGE · Grundeinkommen <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="bge-slider-wrap">
-        <label class="slider-row" for="bge" style="margin-bottom:4px;">
-          <span>Monatsbetrag <span class="value" id="v_bge" style="color:var(--accent);font-weight:600;">aus</span></span>
-        </label>
-        <div class="slider-track" data-accent="#6D28D9"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="bge" min="0" max="2000" step="50" value="0"></div>
-        <div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:var(--fs-micro);color:var(--muted);">
-          <span>0 €</span><span>1.000 €</span><span>2.000 €</span>
-        </div>
-      </div>
-      <!-- Warnung: BGE > Grundfreibetrag/12 → Staat besteuert eigene Ausgaben -->
-      <div id="bge-freibetrag-warning" style="display:none;margin-top:10px;background:rgba(200,64,31,0.1);border-left:3px solid var(--accent);padding:8px 10px;font-family:'DM Mono',monospace;font-size:var(--fs-micro);line-height:1.6;color:var(--ink);">
-        <span style="font-weight:600;color:var(--accent);">⚠ Konsistenz-Problem</span><br>
-        BGE (<span id="bge-warn-val">—</span> €/M) übersteigt den steuerfreien Grundfreibetrag (<span id="bge-warn-fb">—</span> €/M). Der Staat würde seine eigenen Transferzahlungen mit Einkommensteuer belasten — eine fiskalische Kreisrechnung. Lösung: BGE steuerfrei stellen (§ 3 EStG) oder Freibetrag entsprechend anheben.
-      </div>
-
-      <div class="bge-live-cost" id="bge-live-cost">
-        <div>Bruttokosten: <strong id="bge-cost-gross">—</strong></div>
-        <div class="bge-save">Bürgergeld-Ersatz: <strong id="bge-cost-save">—</strong></div>
-        <div class="bge-save">RV-Einsparung: <strong id="bge-cost-rv">—</strong></div>
-        <div>Nettokosten: <strong id="bge-cost-net">—</strong></div>
-      </div>
-
-      <!-- Rentensystem bei BGE — nur sichtbar wenn BGE > 0 -->
-      <div id="bge-rente-box" style="display:none;margin-top:14px;border-top:1px dashed var(--accent);padding-top:12px;">
-        <div style="font-family:'DM Mono',monospace;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:10px;font-weight:600;">
-          Aufstockungs-Rente bei BGE
-        </div>
-        <div class="slider-row">
-          <label for="rente_niveau_gering">Rentenniveau Geringverdiener <span class="value" id="v_rente_niveau_gering"></span></label>
-          <div class="slider-track" data-accent="#6D28D9"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="rente_niveau_gering" min="60" max="100" step="5" value="80"></div>
-        </div>
-        <div class="slider-row">
-          <label for="rente_niveau_hoch">Rentenniveau Gutverdiener <span class="value" id="v_rente_niveau_hoch"></span></label>
-          <div class="slider-track" data-accent="#6D28D9"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="rente_niveau_hoch" min="30" max="70" step="5" value="50"></div>
-        </div>
-        <div class="slider-row">
-          <label for="rente_grenze">Einkommensgrenze <span class="value" id="v_rente_grenze"></span></label>
-          <div class="slider-track" data-accent="#6D28D9"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="rente_grenze" min="20000" max="60000" step="5000" value="35000"></div>
-        </div>
-        <p style="font-family:'DM Mono',monospace;font-size:var(--fs-micro);color:var(--muted);margin-top:4px;line-height:1.5;">
-          BGE = Sockel · Rente = Aufstockung<br>auf % des früheren Nettoeinkommens
-        </p>
-      </div>
-
-      <p style="font-family:'DM Mono',monospace;font-size:var(--fs-micro);color:var(--muted);margin-top:8px;line-height:1.5;">
-        Quellen: DIW Pilot 2024 · RWI 2024<br>ifo Mikrosimulation 2021 (Blömer/Peichl)
-      </p>
-    </div>
-    </div>
-    </div>
-
-    <!-- Transfers -->
-    <div class="mod-section ctrl-box" data-mod="transfers" data-mod-type="control" style="display:none;--box-accent:#BE185D">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head" data-toggle aria-expanded="true">Transfers · Sozialstaat <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="slider-row">
-        <label for="bg">Bürgergeld-Regelsatz <span class="value" id="v_bg"></span></label>
-        <div class="slider-track" data-accent="#BE185D"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="bg" min="0" max="1500" step="1" data-tastenschritt="10" value="563"></div>
-      </div>
-      <div class="slider-row">
-        <label for="kg">Kindergeld <span class="value" id="v_kg"></span></label>
-        <div class="slider-track" data-accent="#BE185D"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="kg" min="0" max="500" step="1" data-tastenschritt="5" value="259"></div>
-      </div>
-      <div class="toggle-row">
-        <label for="neg_est">Negative Einkommensteuer</label>
-        <input type="checkbox" id="neg_est">
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <!-- Staat / Sonstiges -->
-    <div class="mod-section ctrl-box" data-mod="kleine" data-mod-type="control" style="display:none;--box-accent:#64748B">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head" data-toggle aria-expanded="true">Kleine Verbrauchsteuern <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="toggle-row">
-        <label for="kleine_st">Energie, Tabak, Kfz etc. behalten</label>
-        <input type="checkbox" id="kleine_st" checked>
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <!-- Rentenreform -->
-    <div class="mod-section ctrl-box" data-mod="renten_ctrl" data-mod-type="control" style="display:none;--box-accent:#EA580C">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head collapsed" data-toggle aria-expanded="false">Rentenreform · Generationenkapital <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="slider-row">
-        <label for="kapitalquote">Fondsquote (% des RV-Aufkommens) <span class="value" id="v_kapitalquote"></span></label>
-        <div class="slider-track" data-accent="#EA580C"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="kapitalquote" min="0" max="30" step="1" value="0"></div>
-      </div>
-      <div class="slider-row">
-        <label for="rendite_fonds">Erwartete Jahresrendite <span class="value" id="v_rendite_fonds"></span></label>
-        <div class="slider-track" data-accent="#EA580C"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="rendite_fonds" min="2" max="10" step="0.5" value="7"></div>
-      </div>
-      <div class="slider-row">
-        <label for="startjahr">Investition ab Jahr <span class="value" id="v_startjahr"></span></label>
-        <div class="slider-track" data-accent="#EA580C"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="startjahr" min="2000" max="2025" step="1" value="2020"></div>
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <!-- GKV Reform -->
-    <div class="mod-section ctrl-box" data-mod="gkv_ctrl" data-mod-type="control" style="display:none;--box-accent:#0369A1">
-    <div class="ctrl-section">
-    <button type="button" class="ctrl-section-head collapsed" data-toggle aria-expanded="false">Gesundheitsreform · GKV <span class="ctrl-chevron" aria-hidden="true">▾</span></button>
-    <div class="ctrl-section-body">
-      <div class="toggle-row">
-        <label for="pkv_abschaffen">PKV abschaffen (alle in GKV)</label>
-        <input type="checkbox" id="pkv_abschaffen">
-      </div>
-      <div class="toggle-row">
-        <label for="kv_kapital">Kapitalerträge KV-pflichtig</label>
-        <input type="checkbox" id="kv_kapital">
-      </div>
-      <div class="toggle-row">
-        <label for="kv_bbg_frei">KV-Beitragsbemessungsgrenze abschaffen</label>
-        <input type="checkbox" id="kv_bbg_frei">
-      </div>
-      <div class="slider-row">
-        <label for="anzahl_kv">Anzahl Krankenkassen <span class="value" id="v_anzahl_kv"></span></label>
-        <div class="slider-track" data-accent="#0369A1"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="anzahl_kv" min="5" max="105" step="5" value="95"></div>
-      </div>
-      <div class="slider-row">
-        <label for="praevention">Prävention-Invest. (Mrd. €) <span class="value" id="v_praevention"></span></label>
-        <div class="slider-track" data-accent="#0369A1"><div class="slider-fill"></div><div class="slider-thumb"></div><input type="range" class="styled-slider" id="praevention" min="0" max="20" step="1" value="0"></div>
-      </div>
-    </div>
-    </div>
-    </div>
-
-    <button type="button" class="mod-add-btn" id="mod-add-control-btn" aria-haspopup="dialog">
-      <span aria-hidden="true">+</span> Regler-Modul hinzufügen
+  <aside class="schublade" id="schublade" data-offen="false" aria-label="Regler">
+    <button type="button" class="schublade-griff" id="griff" aria-expanded="false" aria-controls="tafeln">
+      <span>Regler</span>
+      <span class="griff-rechts"><span id="griff-zahl">nichts geändert</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.6l7 7-1.4 1.4L12 11.4 6.4 17 5 15.6z"/></svg></span>
     </button>
-
+    <div class="reiter" role="tablist" aria-label="Regler nach Thema">
+<button type="button" role="tab" id="tab-pakete" aria-controls="tafel-pakete" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16h18v4H3zM5 11h14v4H5zM7 6h10v4H7z"/></svg><span>Pakete</span></button>
+<button type="button" role="tab" id="tab-est" aria-controls="tafel-est" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="3"/><path d="M6.5 9h11l-2 7h-2v6h-3v-6h-2z"/></svg><span>Einkommen</span><span class="zahl-marke" hidden></span></button>
+<button type="button" role="tab" id="tab-unt" aria-controls="tafel-unt" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 21V11l5 3v-3l5 3v-3l5 3V4h4v17z"/></svg><span>Firmen</span><span class="zahl-marke" hidden></span></button>
+<button type="button" role="tab" id="tab-mwst" aria-controls="tafel-mwst" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16l-1.5 13h-13z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8h-2V6.5a1.5 1.5 0 0 0-3 0V8z"/></svg><span>Konsum</span><span class="zahl-marke" hidden></span></button>
+<button type="button" role="tab" id="tab-co2" aria-controls="tafel-co2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l6 9h-3l4 6H5l4-6H6z"/><path d="M11 17h2v5h-2z"/></svg><span>Klima</span><span class="zahl-marke" hidden></span></button>
+<button type="button" role="tab" id="tab-verm" aria-controls="tafel-verm" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 3l9 8h-2.5v10h-13V11H3zM10 21h4v-5h-4z"/></svg><span>Vermögen</span><span class="zahl-marke" hidden></span></button>
+<button type="button" role="tab" id="tab-sv" aria-controls="tafel-sv" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M11 12h2v7a2.5 2.5 0 0 1-5 0h2a.5.5 0 0 0 1 0z"/></svg><span>Sozial</span><span class="zahl-marke" hidden></span></button>
+<button type="button" role="tab" id="tab-rente" aria-controls="tafel-rente" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9.5" cy="4.5" r="2.5"/><path d="M6 8.5h7l-1 6h-1.5v7h-2v-7H7z"/><path d="M15 11h2v11h-2z"/><path d="M13.5 10h3.5v2h-3.5z"/></svg><span>Rente</span><span class="zahl-marke" hidden></span></button>
+<button type="button" role="tab" id="tab-tr" aria-controls="tafel-tr" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="4.5" r="2.5"/><path d="M4.5 8.5h7l-1.3 5.5H9v7.5H7V14H5.8z"/><circle cx="17" cy="10" r="2"/><path d="M14.3 13h5.4l-1 4h-.9v4.5h-1.6V17h-.9z"/></svg><span>Transfers</span><span class="zahl-marke" hidden></span></button>
+<button type="button" role="tab" id="tab-kl" aria-controls="tafel-kl" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h10v17H4zM6 6v4h6V6z"/><path d="M14 10h3v8h2V8.4l-2-2 1.4-1.4L21 7.6V20h-6v-8h-1z"/></svg><span>Verbrauch</span><span class="zahl-marke" hidden></span></button>
+    </div>
+    <div class="tafeln" id="tafeln">
+<section class="tafel" role="tabpanel" id="tafel-pakete" aria-labelledby="tab-pakete" tabindex="0" hidden>
+  <h2>Reformpakete</h2>
+  <div class="pakete">
+<button type="button" class="paket" data-paket="status_quo" aria-pressed="false"><b>Status quo 2026</b><span>Das geltende Recht 2026.</span></button>
+<button type="button" class="paket" data-paket="synthetisch" aria-pressed="false"><b>Synthetisch Progressiv</b><span>Kapital wie Arbeit besteuert, Spitzensatz 50 %, Bürgerversicherung, Klimageld.</span></button>
+<button type="button" class="paket" data-paket="kirchhof" aria-pressed="false"><b>Kirchhof Flat</b><span>Ein Einheitssatz von 25 %, Gewerbesteuer abgeschafft.</span></button>
+<button type="button" class="paket" data-paket="radikal" aria-pressed="false"><b>Stark Umverteilend</b><span>Spitzensatz 60 %, Vermögensteuer, höheres Bürgergeld.</span></button>
+<button type="button" class="paket" data-paket="simpel" aria-pressed="false"><b>5-Steuern-System</b><span>Wenige große Steuern, kleine Verbrauchsteuern gestrichen.</span></button>
+<button type="button" class="paket" data-paket="nordisch" aria-pressed="false"><b>Nordisches Modell</b><span>Mehrwertsteuer 25 %, Bürgerversicherung, mehr Kindergeld.</span></button>
+<button type="button" class="paket" data-paket="koalition27" aria-pressed="false"><b>Koalition 2027</b><span>Höherer Grundfreibetrag, Eingangssatz 12 %, Spitzensatz 47 %.</span></button>
+<button type="button" class="paket" data-paket="bge" aria-pressed="false"><b>BGE-Modell</b><span>1.200 € Grundeinkommen im Monat, dafür höhere Steuern.</span></button>
+  </div>
+</section>
+<section class="tafel" role="tabpanel" id="tafel-est" aria-labelledby="tab-est" tabindex="0">
+  <h2>Einkommensteuer</h2>
+<div class="regler" data-param="freibetrag">
+  <div class="regler-kopf">
+    <label for="freibetrag" id="l_freibetrag">Grundfreibetrag</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_freibetrag" value="12.348" aria-label="Grundfreibetrag in €" aria-describedby="h_freibetrag" autocomplete="off" spellcheck="false"><span class="regler-einheit">€</span>
+    </span>
+  </div>
+  <input type="range" id="freibetrag" min="0" max="30000" step="4" value="12348" data-einheit="€" data-nachkomma="0" data-tastenschritt="500" aria-describedby="h_freibetrag">
+  <p class="regler-hinweis" id="h_freibetrag">Bis zu diesem Einkommen fällt keine Einkommensteuer an.</p>
+  <p class="regler-fehler" id="f_freibetrag" hidden></p>
+</div>
+<div class="regler" data-param="eingang">
+  <div class="regler-kopf">
+    <label for="eingang" id="l_eingang">Eingangssteuersatz</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_eingang" value="14" aria-label="Eingangssteuersatz in %" aria-describedby="h_eingang" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="eingang" min="0" max="30" step="1" value="14" data-einheit="%" data-nachkomma="0" aria-describedby="h_eingang">
+  <p class="regler-hinweis" id="h_eingang">Steuersatz auf den ersten Euro über dem Grundfreibetrag.</p>
+  <p class="regler-fehler" id="f_eingang" hidden></p>
+</div>
+<div class="regler" data-param="satz_z4">
+  <div class="regler-kopf">
+    <label for="satz_z4" id="l_satz_z4">Satz für höhere Einkommen</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_satz_z4" value="42,0" aria-label="Satz für höhere Einkommen in %" aria-describedby="h_satz_z4" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="satz_z4" min="10" max="70" step="0.1" value="42" data-einheit="%" data-nachkomma="1" data-tastenschritt="1" aria-describedby="h_satz_z4">
+  <p class="regler-hinweis" id="h_satz_z4">Heute 42 % auf zu versteuernde Einkommen zwischen 69.879 € und 277.825 €.</p>
+  <p class="regler-fehler" id="f_satz_z4" hidden></p>
+</div>
+<div class="regler" data-param="spitze">
+  <div class="regler-kopf">
+    <label for="spitze" id="l_spitze">Spitzensteuersatz</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_spitze" value="45" aria-label="Spitzensteuersatz in %" aria-describedby="h_spitze" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="spitze" min="25" max="70" step="1" value="45" data-einheit="%" data-nachkomma="0" aria-describedby="h_spitze">
+  <p class="regler-hinweis" id="h_spitze">Satz für die höchsten Einkommen („Reichensteuer“), heute 45 %.</p>
+  <p class="regler-fehler" id="f_spitze" hidden></p>
+</div>
+<div class="regler" data-param="grenze">
+  <div class="regler-kopf">
+    <label for="grenze" id="l_grenze">Spitzensatz gilt ab</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_grenze" value="277.826" aria-label="Spitzensatz gilt ab in €" aria-describedby="h_grenze" autocomplete="off" spellcheck="false"><span class="regler-einheit">€</span>
+    </span>
+  </div>
+  <input type="range" id="grenze" min="50000" max="500000" step="1" value="277826" data-einheit="€" data-nachkomma="0" data-tastenschritt="10000" aria-describedby="h_grenze">
+  <p class="regler-hinweis" id="h_grenze">Ab diesem zu versteuernden Einkommen greift der Spitzensteuersatz.</p>
+  <p class="regler-fehler" id="f_grenze" hidden></p>
+</div>
+<div class="regler regler-schalter" data-param="synthetisch">
+  <div class="schalter-zeile">
+    <label for="synthetisch">Kapitalerträge wie Arbeit besteuern</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="synthetisch" aria-describedby="h_synthetisch">
+  </div>
+  <p class="regler-hinweis" id="h_synthetisch">Zinsen, Dividenden und Kursgewinne laufen dann über den normalen Tarif statt pauschal.</p>
+</div>
+<div class="regler" data-param="abgeltung">
+  <div class="regler-kopf">
+    <label for="abgeltung" id="l_abgeltung">Abgeltungsteuer</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_abgeltung" value="25" aria-label="Abgeltungsteuer in %" aria-describedby="h_abgeltung" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="abgeltung" min="0" max="50" step="1" value="25" data-einheit="%" data-nachkomma="0" aria-describedby="h_abgeltung">
+  <p class="regler-hinweis" id="h_abgeltung">Pauschalsteuer auf Zinsen, Dividenden und Kursgewinne. Gilt nur, solange Kapitalerträge nicht wie Arbeit besteuert werden.</p>
+  <p class="regler-fehler" id="f_abgeltung" hidden></p>
+</div>
+</section>
+<section class="tafel" role="tabpanel" id="tafel-unt" aria-labelledby="tab-unt" tabindex="0" hidden>
+  <h2>Unternehmen</h2>
+<div class="regler" data-param="kst">
+  <div class="regler-kopf">
+    <label for="kst" id="l_kst">Körperschaftsteuer</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_kst" value="15" aria-label="Körperschaftsteuer in %" aria-describedby="h_kst" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="kst" min="0" max="35" step="1" value="15" data-einheit="%" data-nachkomma="0" aria-describedby="h_kst">
+  <p class="regler-hinweis" id="h_kst">Steuer auf die Gewinne von Kapitalgesellschaften wie GmbH und AG.</p>
+  <p class="regler-fehler" id="f_kst" hidden></p>
+</div>
+<div class="regler" data-param="gewst">
+  <div class="regler-kopf">
+    <label for="gewst" id="l_gewst">Gewerbesteuer (Durchschnitt)</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_gewst" value="14" aria-label="Gewerbesteuer (Durchschnitt) in %" aria-describedby="h_gewst" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="gewst" min="0" max="20" step="1" value="14" data-einheit="%" data-nachkomma="0" aria-describedby="h_gewst">
+  <p class="regler-hinweis" id="h_gewst">Steuer der Gemeinden auf die Gewinne von Betrieben.</p>
+  <p class="regler-fehler" id="f_gewst" hidden></p>
+</div>
+<div class="regler regler-schalter" data-param="gewst_aus">
+  <div class="schalter-zeile">
+    <label for="gewst_aus">Gewerbesteuer abschaffen</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="gewst_aus" aria-describedby="h_gewst_aus">
+  </div>
+  <p class="regler-hinweis" id="h_gewst_aus">Den Gemeinden fehlen dann rund 75 Mrd. € im Jahr.</p>
+</div>
+</section>
+<section class="tafel" role="tabpanel" id="tafel-mwst" aria-labelledby="tab-mwst" tabindex="0" hidden>
+  <h2>Mehrwertsteuer</h2>
+<div class="regler" data-param="mwst">
+  <div class="regler-kopf">
+    <label for="mwst" id="l_mwst">Regelsatz</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_mwst" value="19" aria-label="Regelsatz in %" aria-describedby="h_mwst" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="mwst" min="0" max="30" step="1" value="19" data-einheit="%" data-nachkomma="0" aria-describedby="h_mwst">
+  <p class="regler-hinweis" id="h_mwst">Gilt für die meisten Waren und Dienstleistungen.</p>
+  <p class="regler-fehler" id="f_mwst" hidden></p>
+</div>
+<div class="regler" data-param="mwst_erm">
+  <div class="regler-kopf">
+    <label for="mwst_erm" id="l_mwst_erm">Ermäßigter Satz</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_mwst_erm" value="7" aria-label="Ermäßigter Satz in %" aria-describedby="h_mwst_erm" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="mwst_erm" min="0" max="19" step="1" value="7" data-einheit="%" data-nachkomma="0" aria-describedby="h_mwst_erm">
+  <p class="regler-hinweis" id="h_mwst_erm">Für Lebensmittel, Bücher, Nahverkehr und Gastronomie.</p>
+  <p class="regler-fehler" id="f_mwst_erm" hidden></p>
+</div>
+</section>
+<section class="tafel" role="tabpanel" id="tafel-co2" aria-labelledby="tab-co2" tabindex="0" hidden>
+  <h2>CO₂-Preis und Klimageld</h2>
+<div class="regler" data-param="co2">
+  <div class="regler-kopf">
+    <label for="co2" id="l_co2">CO₂-Preis</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_co2" value="65" aria-label="CO₂-Preis in €/t" aria-describedby="h_co2" autocomplete="off" spellcheck="false"><span class="regler-einheit">€/t</span>
+    </span>
+  </div>
+  <input type="range" id="co2" min="0" max="300" step="5" value="65" data-einheit="€/t" data-nachkomma="0" aria-describedby="h_co2">
+  <p class="regler-hinweis" id="h_co2">Preis pro Tonne CO₂ beim Heizen und im Verkehr.</p>
+  <p class="regler-fehler" id="f_co2" hidden></p>
+</div>
+<div class="regler regler-schalter" data-param="klimageld">
+  <div class="schalter-zeile">
+    <label for="klimageld">Klimageld auszahlen</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="klimageld" aria-describedby="h_klimageld">
+  </div>
+  <p class="regler-hinweis" id="h_klimageld">Die Einnahmen gehen als gleicher Betrag pro Kopf an alle zurück.</p>
+</div>
+</section>
+<section class="tafel" role="tabpanel" id="tafel-verm" aria-labelledby="tab-verm" tabindex="0" hidden>
+  <h2>Vermögen und Erbschaft</h2>
+<div class="regler" data-param="erb">
+  <div class="regler-kopf">
+    <label for="erb" id="l_erb">Erbschaftsteuer, höchster Satz</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_erb" value="20" aria-label="Erbschaftsteuer, höchster Satz in %" aria-describedby="h_erb" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="erb" min="0" max="70" step="1" value="20" data-einheit="%" data-nachkomma="0" aria-describedby="h_erb">
+  <p class="regler-hinweis" id="h_erb">Höchster Satz auf große Erbschaften.</p>
+  <p class="regler-fehler" id="f_erb" hidden></p>
+</div>
+<div class="regler regler-schalter" data-param="betriebs">
+  <div class="schalter-zeile">
+    <label for="betriebs">Ausnahme für Betriebsvermögen</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="betriebs" checked aria-describedby="h_betriebs">
+  </div>
+  <p class="regler-hinweis" id="h_betriebs">Vererbte Betriebe können heute bis zu 100 % steuerfrei bleiben.</p>
+</div>
+<div class="regler" data-param="boden">
+  <div class="regler-kopf">
+    <label for="boden" id="l_boden">Bodenwertsteuer</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_boden" value="0,4" aria-label="Bodenwertsteuer in %" aria-describedby="h_boden" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="boden" min="0" max="3" step="0.1" value="0.4" data-einheit="%" data-nachkomma="1" aria-describedby="h_boden">
+  <p class="regler-hinweis" id="h_boden">Grundsteuer nur auf den Wert des Bodens, nicht auf das Gebäude.</p>
+  <p class="regler-fehler" id="f_boden" hidden></p>
+</div>
+<div class="regler" data-param="verm">
+  <div class="regler-kopf">
+    <label for="verm" id="l_verm">Vermögensteuer</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_verm" value="0,0" aria-label="Vermögensteuer in %" aria-describedby="h_verm" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="verm" min="0" max="3" step="0.1" value="0" data-einheit="%" data-nachkomma="1" aria-describedby="h_verm">
+  <p class="regler-hinweis" id="h_verm">Jährliche Steuer auf Nettovermögen über 2 Mio. €.</p>
+  <p class="regler-fehler" id="f_verm" hidden></p>
+</div>
+<div class="regler" data-param="zucman">
+  <div class="regler-kopf">
+    <label for="zucman" id="l_zucman">Mindeststeuer für die reichsten 1 %</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_zucman" value="0,0" aria-label="Mindeststeuer für die reichsten 1 % in %" aria-describedby="h_zucman" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="zucman" min="0" max="3" step="0.1" value="0" data-einheit="%" data-nachkomma="1" aria-describedby="h_zucman">
+  <p class="regler-hinweis" id="h_zucman">Jährliche Mindeststeuer auf das Nettovermögen der reichsten 1 % der Haushalte.</p>
+  <p class="regler-fehler" id="f_zucman" hidden></p>
+</div>
+</section>
+<section class="tafel" role="tabpanel" id="tafel-sv" aria-labelledby="tab-sv" tabindex="0" hidden>
+  <h2>Sozialversicherung</h2>
+<div class="regler" data-param="rv">
+  <div class="regler-kopf">
+    <label for="rv" id="l_rv">Rentenbeitrag</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_rv" value="18,6" aria-label="Rentenbeitrag in %" aria-describedby="h_rv" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="rv" min="10" max="30" step="0.1" value="18.6" data-einheit="%" data-nachkomma="1" aria-describedby="h_rv">
+  <p class="regler-hinweis" id="h_rv">Arbeitnehmer und Arbeitgeber zahlen je die Hälfte.</p>
+  <p class="regler-fehler" id="f_rv" hidden></p>
+</div>
+<div class="regler" data-param="kv">
+  <div class="regler-kopf">
+    <label for="kv" id="l_kv">Krankenversicherung</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_kv" value="17,5" aria-label="Krankenversicherung in %" aria-describedby="h_kv" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="kv" min="8" max="25" step="0.1" value="17.5" data-einheit="%" data-nachkomma="1" aria-describedby="h_kv">
+  <p class="regler-hinweis" id="h_kv">Beitrag zur gesetzlichen Krankenversicherung, Zusatzbeitrag eingerechnet.</p>
+  <p class="regler-fehler" id="f_kv" hidden></p>
+</div>
+<div class="regler" data-param="alpf">
+  <div class="regler-kopf">
+    <label for="alpf" id="l_alpf">Arbeitslosen- und Pflegeversicherung</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_alpf" value="6,2" aria-label="Arbeitslosen- und Pflegeversicherung in %" aria-describedby="h_alpf" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="alpf" min="2" max="10" step="0.1" value="6.2" data-einheit="%" data-nachkomma="1" aria-describedby="h_alpf">
+  <p class="regler-hinweis" id="h_alpf">Beide Beiträge zusammen.</p>
+  <p class="regler-fehler" id="f_alpf" hidden></p>
+</div>
+<div class="regler" data-param="bbg">
+  <div class="regler-kopf">
+    <label for="bbg" id="l_bbg">Beitragsbemessungsgrenze</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_bbg" value="101.400" aria-label="Beitragsbemessungsgrenze in €" aria-describedby="h_bbg" autocomplete="off" spellcheck="false"><span class="regler-einheit">€</span>
+    </span>
+  </div>
+  <input type="range" id="bbg" min="40000" max="160000" step="50" value="101400" data-einheit="€" data-nachkomma="0" data-tastenschritt="5000" aria-describedby="h_bbg">
+  <p class="regler-hinweis" id="h_bbg">Bis zu diesem Einkommen werden Beiträge fällig, darüber nicht.</p>
+  <p class="regler-fehler" id="f_bbg" hidden></p>
+</div>
+<div class="regler regler-schalter" data-param="buergerv">
+  <div class="schalter-zeile">
+    <label for="buergerv">Bürgerversicherung</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="buergerv" aria-describedby="h_buergerv">
+  </div>
+  <p class="regler-hinweis" id="h_buergerv">Alle Einkommensarten zahlen ein, auch bisher Privatversicherte.</p>
+</div>
+<div class="regler regler-schalter" data-param="pkv_abschaffen">
+  <div class="schalter-zeile">
+    <label for="pkv_abschaffen">Private Krankenversicherung abschaffen</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="pkv_abschaffen" aria-describedby="h_pkv_abschaffen">
+  </div>
+  <p class="regler-hinweis" id="h_pkv_abschaffen">Alle wechseln in die gesetzliche Krankenversicherung.</p>
+</div>
+<div class="regler regler-schalter" data-param="kv_kapital">
+  <div class="schalter-zeile">
+    <label for="kv_kapital">Krankenkassenbeitrag auch auf Kapitalerträge</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="kv_kapital" aria-describedby="h_kv_kapital">
+  </div>
+  <p class="regler-hinweis" id="h_kv_kapital">Dann zählen auch Dividenden, Zinsen und Mieteinnahmen.</p>
+</div>
+<div class="regler regler-schalter" data-param="kv_bbg_frei">
+  <div class="schalter-zeile">
+    <label for="kv_bbg_frei">Obergrenze für Krankenkassenbeiträge abschaffen</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="kv_bbg_frei" aria-describedby="h_kv_bbg_frei">
+  </div>
+  <p class="regler-hinweis" id="h_kv_bbg_frei">Heute werden Beiträge nur bis 69.750 € im Jahr fällig.</p>
+</div>
+<div class="regler" data-param="anzahl_kv">
+  <div class="regler-kopf">
+    <label for="anzahl_kv" id="l_anzahl_kv">Anzahl der Krankenkassen</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_anzahl_kv" value="95" aria-label="Anzahl der Krankenkassen" aria-describedby="h_anzahl_kv" autocomplete="off" spellcheck="false">
+    </span>
+  </div>
+  <input type="range" id="anzahl_kv" min="5" max="105" step="5" value="95" data-einheit="" data-nachkomma="0" aria-describedby="h_anzahl_kv">
+  <p class="regler-hinweis" id="h_anzahl_kv">Heute gibt es rund 95 gesetzliche Krankenkassen.</p>
+  <p class="regler-fehler" id="f_anzahl_kv" hidden></p>
+</div>
+<div class="regler" data-param="praevention">
+  <div class="regler-kopf">
+    <label for="praevention" id="l_praevention">Mehr Geld für Vorsorge</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_praevention" value="0" aria-label="Mehr Geld für Vorsorge in Mrd. €" aria-describedby="h_praevention" autocomplete="off" spellcheck="false"><span class="regler-einheit">Mrd. €</span>
+    </span>
+  </div>
+  <input type="range" id="praevention" min="0" max="20" step="1" value="0" data-einheit="Mrd. €" data-nachkomma="0" aria-describedby="h_praevention">
+  <p class="regler-hinweis" id="h_praevention">Zusätzlich für Vorsorge, Früherkennung und Gesundheit im Betrieb.</p>
+  <p class="regler-fehler" id="f_praevention" hidden></p>
+</div>
+</section>
+<section class="tafel" role="tabpanel" id="tafel-rente" aria-labelledby="tab-rente" tabindex="0" hidden>
+  <h2>Rente</h2>
+<div class="regler" data-param="rente_niveau_gering">
+  <div class="regler-kopf">
+    <label for="rente_niveau_gering" id="l_rente_niveau_gering">Rentenniveau für Geringverdiener</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_rente_niveau_gering" value="80" aria-label="Rentenniveau für Geringverdiener in %" aria-describedby="h_rente_niveau_gering" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="rente_niveau_gering" min="60" max="100" step="5" value="80" data-einheit="%" data-nachkomma="0" aria-describedby="h_rente_niveau_gering">
+  <p class="regler-hinweis" id="h_rente_niveau_gering">Rente im Verhältnis zum früheren Einkommen, für Einkommen unter der Grenze.</p>
+  <p class="regler-fehler" id="f_rente_niveau_gering" hidden></p>
+</div>
+<div class="regler" data-param="rente_niveau_hoch">
+  <div class="regler-kopf">
+    <label for="rente_niveau_hoch" id="l_rente_niveau_hoch">Rentenniveau für Gutverdiener</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_rente_niveau_hoch" value="50" aria-label="Rentenniveau für Gutverdiener in %" aria-describedby="h_rente_niveau_hoch" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="rente_niveau_hoch" min="30" max="70" step="5" value="50" data-einheit="%" data-nachkomma="0" aria-describedby="h_rente_niveau_hoch">
+  <p class="regler-hinweis" id="h_rente_niveau_hoch">Rente im Verhältnis zum früheren Einkommen, für Einkommen über der Grenze.</p>
+  <p class="regler-fehler" id="f_rente_niveau_hoch" hidden></p>
+</div>
+<div class="regler" data-param="rente_grenze">
+  <div class="regler-kopf">
+    <label for="rente_grenze" id="l_rente_grenze">Grenze zwischen beiden</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_rente_grenze" value="35.000" aria-label="Grenze zwischen beiden in €" aria-describedby="h_rente_grenze" autocomplete="off" spellcheck="false"><span class="regler-einheit">€</span>
+    </span>
+  </div>
+  <input type="range" id="rente_grenze" min="20000" max="60000" step="5000" value="35000" data-einheit="€" data-nachkomma="0" aria-describedby="h_rente_grenze">
+  <p class="regler-hinweis" id="h_rente_grenze">Einkommen, ab dem das niedrigere Rentenniveau gilt.</p>
+  <p class="regler-fehler" id="f_rente_grenze" hidden></p>
+</div>
+<div class="regler" data-param="kapitalquote">
+  <div class="regler-kopf">
+    <label for="kapitalquote" id="l_kapitalquote">Generationenkapital</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_kapitalquote" value="0" aria-label="Generationenkapital in %" aria-describedby="h_kapitalquote" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="kapitalquote" min="0" max="30" step="1" value="0" data-einheit="%" data-nachkomma="0" aria-describedby="h_kapitalquote">
+  <p class="regler-hinweis" id="h_kapitalquote">Anteil der Rentenbeiträge, der in einen Staatsfonds fließt.</p>
+  <p class="regler-fehler" id="f_kapitalquote" hidden></p>
+</div>
+<div class="regler" data-param="rendite_fonds">
+  <div class="regler-kopf">
+    <label for="rendite_fonds" id="l_rendite_fonds">Rendite des Fonds</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_rendite_fonds" value="7,0" aria-label="Rendite des Fonds in %" aria-describedby="h_rendite_fonds" autocomplete="off" spellcheck="false"><span class="regler-einheit">%</span>
+    </span>
+  </div>
+  <input type="range" id="rendite_fonds" min="2" max="10" step="0.5" value="7" data-einheit="%" data-nachkomma="1" aria-describedby="h_rendite_fonds">
+  <p class="regler-hinweis" id="h_rendite_fonds">Erwartete Rendite des Staatsfonds pro Jahr.</p>
+  <p class="regler-fehler" id="f_rendite_fonds" hidden></p>
+</div>
+<div class="regler" data-param="startjahr">
+  <div class="regler-kopf">
+    <label for="startjahr" id="l_startjahr">Fonds angelegt seit</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_startjahr" value="2020" aria-label="Fonds angelegt seit" aria-describedby="h_startjahr" autocomplete="off" spellcheck="false">
+    </span>
+  </div>
+  <input type="range" id="startjahr" min="2000" max="2025" step="1" value="2020" data-einheit="" data-nachkomma="0" aria-describedby="h_startjahr">
+  <p class="regler-hinweis" id="h_startjahr">Je früher, desto mehr Zinseszins.</p>
+  <p class="regler-fehler" id="f_startjahr" hidden></p>
+</div>
+</section>
+<section class="tafel" role="tabpanel" id="tafel-tr" aria-labelledby="tab-tr" tabindex="0" hidden>
+  <h2>Transfers</h2>
+<div class="regler" data-param="bg">
+  <div class="regler-kopf">
+    <label for="bg" id="l_bg">Bürgergeld</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_bg" value="563" aria-label="Bürgergeld in €/Monat" aria-describedby="h_bg" autocomplete="off" spellcheck="false"><span class="regler-einheit">€/Monat</span>
+    </span>
+  </div>
+  <input type="range" id="bg" min="0" max="1500" step="1" value="563" data-einheit="€/Monat" data-nachkomma="0" data-tastenschritt="10" aria-describedby="h_bg">
+  <p class="regler-hinweis" id="h_bg">Monatlicher Regelsatz für Alleinstehende.</p>
+  <p class="regler-fehler" id="f_bg" hidden></p>
+</div>
+<div class="regler" data-param="kg">
+  <div class="regler-kopf">
+    <label for="kg" id="l_kg">Kindergeld</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_kg" value="259" aria-label="Kindergeld in €/Monat" aria-describedby="h_kg" autocomplete="off" spellcheck="false"><span class="regler-einheit">€/Monat</span>
+    </span>
+  </div>
+  <input type="range" id="kg" min="0" max="500" step="1" value="259" data-einheit="€/Monat" data-nachkomma="0" data-tastenschritt="5" aria-describedby="h_kg">
+  <p class="regler-hinweis" id="h_kg">Pro Kind und Monat.</p>
+  <p class="regler-fehler" id="f_kg" hidden></p>
+</div>
+<div class="regler" data-param="bge">
+  <div class="regler-kopf">
+    <label for="bge" id="l_bge">Grundeinkommen</label>
+    <span class="regler-wert">
+      <button type="button" class="regler-alt" hidden></button>
+      <input type="text" inputmode="decimal" class="regler-zahl" id="z_bge" value="0" aria-label="Grundeinkommen in €/Monat" aria-describedby="h_bge" autocomplete="off" spellcheck="false"><span class="regler-einheit">€/Monat</span>
+    </span>
+  </div>
+  <input type="range" id="bge" min="0" max="2000" step="50" value="0" data-einheit="€/Monat" data-nachkomma="0" aria-describedby="h_bge">
+  <p class="regler-hinweis" id="h_bge">Bedingungsloses Grundeinkommen pro Erwachsenem und Monat. 0 heißt: kein Grundeinkommen.</p>
+  <p class="regler-fehler" id="f_bge" hidden></p>
+</div>
+<div class="regler regler-schalter" data-param="neg_est">
+  <div class="schalter-zeile">
+    <label for="neg_est">Negative Einkommensteuer</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="neg_est" aria-describedby="h_neg_est">
+  </div>
+  <p class="regler-hinweis" id="h_neg_est">Wer sehr wenig verdient, bekommt Geld vom Finanzamt, statt Steuern zu zahlen.</p>
+</div>
+</section>
+<section class="tafel" role="tabpanel" id="tafel-kl" aria-labelledby="tab-kl" tabindex="0" hidden>
+  <h2>Kleine Verbrauchsteuern</h2>
+<div class="regler regler-schalter" data-param="kleine_st">
+  <div class="schalter-zeile">
+    <label for="kleine_st">Kleine Verbrauchsteuern behalten</label>
+    <button type="button" class="regler-alt" hidden></button>
+    <input type="checkbox" role="switch" id="kleine_st" checked aria-describedby="h_kleine_st">
+  </div>
+  <p class="regler-hinweis" id="h_kleine_st">Energie-, Tabak-, Kfz-, Strom-, Versicherung- und Luftverkehrsteuer und weitere.</p>
+</div>
+</section>
+    </div>
   </aside>
 
-  <!-- ============ DASHBOARD ============ -->
-  <main class="dashboard" id="main-content">
-
-    <!-- REFORM TOUR BAR -->
-    <div class="reform-tour-bar" id="reform-tour-bar">
-      <div class="reform-tour-info">
-        <div class="reform-tour-eyebrow" id="reform-tour-eyebrow"></div>
-        <div class="reform-tour-title" id="reform-tour-title"></div>
-        <div class="reform-tour-desc" id="reform-tour-desc"></div>
+  <div class="seite-rechts">
+    <section class="block nur-weit" aria-labelledby="t-pakete-rechts">
+      <h2 id="t-pakete-rechts">Reformpakete</h2>
+      <div class="pakete" id="pakete-rechts">
+<button type="button" class="paket" data-paket="status_quo" aria-pressed="false"><b>Status quo 2026</b><span>Das geltende Recht 2026.</span></button>
+<button type="button" class="paket" data-paket="synthetisch" aria-pressed="false"><b>Synthetisch Progressiv</b><span>Kapital wie Arbeit besteuert, Spitzensatz 50 %, Bürgerversicherung, Klimageld.</span></button>
+<button type="button" class="paket" data-paket="kirchhof" aria-pressed="false"><b>Kirchhof Flat</b><span>Ein Einheitssatz von 25 %, Gewerbesteuer abgeschafft.</span></button>
+<button type="button" class="paket" data-paket="radikal" aria-pressed="false"><b>Stark Umverteilend</b><span>Spitzensatz 60 %, Vermögensteuer, höheres Bürgergeld.</span></button>
+<button type="button" class="paket" data-paket="simpel" aria-pressed="false"><b>5-Steuern-System</b><span>Wenige große Steuern, kleine Verbrauchsteuern gestrichen.</span></button>
+<button type="button" class="paket" data-paket="nordisch" aria-pressed="false"><b>Nordisches Modell</b><span>Mehrwertsteuer 25 %, Bürgerversicherung, mehr Kindergeld.</span></button>
+<button type="button" class="paket" data-paket="koalition27" aria-pressed="false"><b>Koalition 2027</b><span>Höherer Grundfreibetrag, Eingangssatz 12 %, Spitzensatz 47 %.</span></button>
+<button type="button" class="paket" data-paket="bge" aria-pressed="false"><b>BGE-Modell</b><span>1.200 € Grundeinkommen im Monat, dafür höhere Steuern.</span></button>
       </div>
-      <div class="reform-tour-step" id="reform-tour-step"></div>
-      <div class="reform-tour-nav">
-        <button class="reform-tour-btn" id="reform-tour-back" onclick="tourPrev()">← Zurück</button>
-        <button class="reform-tour-btn" id="reform-tour-next" onclick="tourNext()">Weiter →</button>
+    </section>
+    <section class="block" aria-labelledby="t-vergleich">
+      <h2 id="t-vergleich">Zwei Fassungen vergleichen</h2>
+      <div id="vergleich-aus">
+        <p>Halte die jetzige Einstellung als Fassung A fest und ändere dann weiter. A bleibt als gestrichelter Umriss hinter den Balken stehen, im selben Maßstab.</p>
+        <button type="button" class="knopf-voll" id="a-merken">Als Fassung A festhalten</button>
       </div>
-      <button class="reform-tour-close" onclick="endTour()" title="Tour beenden">✕</button>
-    </div>
-
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-      <button id="card-btn" class="toolbar-btn-primary">Bild speichern</button>
-      <button id="share-btn" class="toolbar-btn">Link kopieren</button>
-      <button id="undo-btn" class="toolbar-btn" disabled>Rückgängig</button>
-      <button id="save-a-btn" class="scenario-btn scenario-btn-a" title="Klicken um Szenario A zu bearbeiten">Szenario A</button>
-      <button id="save-b-btn" class="scenario-btn scenario-btn-b" title="Klicken um Szenario B zu bearbeiten">Szenario B</button>
-      <button id="csv-export-btn" class="toolbar-btn">CSV Export</button>
-    </div>
-    <canvas id="share-canvas"></canvas>
-    <!-- Szenario-Vergleich Panel (erscheint wenn A+B gespeichert) -->
-    <div id="szenario-panel" style="display:none"></div>
-
-    <details class="about">
-      <summary>Wie funktioniert das? (Kurz)</summary>
-      <p>Das Modell rechnet mit <strong>10 repräsentativen Haushalten</strong> (Dezile), einem Unternehmenssektor und dem Staat. Alle Startwerte basieren auf Bundeshaushalt 2026, SOEP-Einkommensdezilen, EU-SILC und BMF-Steuerstatistik.</p>
-      <p>Jede Änderung löst drei Berechnungen aus: (1) <strong>statische Aufkommensänderung</strong> — wie viel Steuer kommt bei unveränderten Verhalten rein; (2) <strong>Verhaltensreaktion</strong> — Haushalte passen Arbeit/Konsum über Elastizitäten aus der Literatur an; (3) <strong>Verwaltungskosten</strong> je Steuerart nach Schätzungen von BRH/OECD.</p>
-      <p>Das ist ein <em>Lerntool</em>, kein Prognosemodell. Es zeigt Größenordnungen und Trade-offs, nicht präzise Vorhersagen. Vergleich: Echte Mikrosimulation wie EUROMOD hat ~20.000 Haushalte und dynamische Effekte.</p>
-    </details>
-
-    <!-- KPI TOP ROW -->
-    <!-- KONTEXT — welcher Modus und welche Periode diese Zahlen erzeugt hat.
-         Lag vorher in der Sidebar bzw. 2500px weiter unten. -->
-    <div class="kpi-context">
-      <div class="scenario-mode-bar" id="scenario-mode-bar">
-        <span class="scenario-mode-bar-dot" aria-hidden="true"></span>
-        <span id="scenario-mode-label">Szenario A aktiv</span>
-        <button class="scenario-mode-bar-exit" type="button" aria-label="Szenario-Modus verlassen" onclick="exitScenarioMode()">✕</button>
-      </div>
-      <div class="periode-bar" id="periode-bar" hidden>
-        <span class="periode-bar-label">Aktive Periode</span>
-        <strong id="periode-bar-value">—</strong>
-      </div>
-    </div>
-    <div class="kpi-grid" id="kpi-grid">
-      <!-- 4 primäre KPIs — immer sichtbar -->
-      <div class="kpi" id="kpi_card_saldo">
-        <div class="kpi-label">Staatssaldo</div>
-        <div class="kpi-value" id="kpi_saldo">—</div>
-        <div class="kpi-delta" id="kpi_saldo_d">—</div>
-        <div class="kpi-bench" id="kpi_saldo_bench"></div>
-      </div>
-      <div class="kpi" id="kpi_card_sbremse">
-        <div class="kpi-label">Defizitquote (Maastricht)</div>
-        <div class="kpi-value" id="kpi_sbremse" style="font-size:22px">—</div>
-        <div class="kpi-delta" id="kpi_sbremse_d">Saldo Gesamtstaat / BIP</div>
-        <div class="kpi-bench">Referenzwert −3 % BIP (Art. 126 AEUV). Die Schuldenbremse (Art. 109, 115 GG) gilt strukturell für Bund und Länder, seit 2025 mit Ausnahme für Verteidigung über 1 % BIP und 0,35 % BIP für die Länder — im Modell nicht abbildbar.</div>
-      </div>
-      <div class="kpi" id="kpi_card_gini">
-        <div class="kpi-label">Gini-Koeffizient (Modell)</div>
-        <div class="kpi-value" id="kpi_gini">—</div>
-        <div class="kpi-delta" id="kpi_gini_d">—</div>
-        <div class="kpi-bench" id="kpi_gini_bench"></div>
-      </div>
-      <div class="kpi" id="kpi_card_einn">
-        <div class="kpi-label">Einnahmen gesamt</div>
-        <div class="kpi-value" id="kpi_einn">—</div>
-        <div class="kpi-delta neutral">Mrd. € / Jahr</div>
-        <div class="kpi-bench" id="kpi_einn_bench"></div>
-      </div>
-      <div class="kpi kpi-secondary" id="kpi_card_admin">
-        <div class="kpi-label">Verwaltungskosten</div>
-        <div class="kpi-value" id="kpi_admin">—</div>
-        <div class="kpi-delta" id="kpi_admin_d">—</div>
-        <div class="kpi-bench" id="kpi_admin_bench"></div>
-      </div>
-      <div class="kpi kpi-secondary" id="kpi_card_nst">
-        <div class="kpi-label">Aktive Steuerarten</div>
-        <div class="kpi-value" id="kpi_nst">—</div>
-        <div class="kpi-delta neutral">Anzahl</div>
-        <div class="kpi-bench" id="kpi_nst_bench"></div>
-      </div>
-      <div class="kpi kpi-secondary" id="kpi_card_arb">
-        <div class="kpi-label">Arbeitsangebot</div>
-        <div class="kpi-value" id="kpi_arb">—</div>
-        <div class="kpi-delta" id="kpi_arb_d">vs. Basis</div>
-        <div class="kpi-bench" id="kpi_arb_bench"></div>
-      </div>
-      <div class="kpi kpi-secondary" id="kpi_card_armut">
-        <div class="kpi-label">Armutsrisikoquote</div>
-        <div class="kpi-value" id="kpi_armut">—</div>
-        <div class="kpi-delta" id="kpi_armut_d">—</div>
-        <div class="kpi-bench" id="kpi_armut_bench"></div>
-      </div>
-      <div class="kpi kpi-secondary" id="kpi_card_schuld">
-        <div class="kpi-label">Schuldenquote Δ/Jahr</div>
-        <div class="kpi-value" id="kpi_schuld">—</div>
-        <div class="kpi-delta" id="kpi_schuld_d">% des BIP</div>
-        <div class="kpi-bench" id="kpi_schuld_bench"></div>
-      </div>
-      <div class="kpi kpi-secondary" id="kpi_card_dwl">
-        <div class="kpi-label">Wohlfahrtsverlust</div>
-        <div class="kpi-value" id="kpi_dwl">—</div>
-        <div class="kpi-delta" id="kpi_dwl_d">Mrd. € / Jahr</div>
-        <div class="kpi-bench" id="kpi_dwl_bench"></div>
-      </div>
-      <div class="kpi kpi-secondary" id="kpi_card_zins">
-        <div class="kpi-label">Zinslastquote</div>
-        <div class="kpi-value" id="kpi_zins">—</div>
-        <div class="kpi-delta" id="kpi_zins_d">Cent je Steuer-€</div>
-        <div class="kpi-bench" id="kpi_zins_bench"></div>
-      </div>
-    </div>
-
-    <button class="kpi-more-btn" id="kpi-more-toggle" type="button"
-            aria-expanded="false" aria-controls="kpi-grid" onclick="toggleKPIMore()">7 weitere Kennzahlen <span id="kpi-more-chevron" aria-hidden="true">▾</span></button>
-
-    <!-- GESAMTNOTE / SCORE PANEL -->
-    <div class="score-panel" id="score-panel">
-      <div class="score-left">
-        <div class="score-label-tag">Gesamtnote</div>
-        <div class="score-grade" id="score-grade">—</div>
-        <div class="score-number" id="score-number">— / 100</div>
-      </div>
-      <div class="score-dims" id="score-dims"></div>
-    </div>
-
-    <!-- BGE IMPACT PANEL (nur wenn BGE > 0) -->
-    <div class="bge-impact-panel" id="bge-impact-panel" style="display:none">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
-        <div>
-          <h2>Grundeinkommen — Wirkungsanalyse</h2>
-          <div class="panel-sub">Fiskalische und soziale Effekte · basierend auf Mikrosimulation</div>
-        </div>
-        <span id="bge-panel-badge" style="font-family:'DM Mono',monospace;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.12em;padding:4px 10px;background:var(--accent);color:var(--paper);">— €/Monat</span>
-      </div>
-      <div class="bge-kpi-row" id="bge-kpi-row"></div>
-      <div class="bge-financing-bar">
-        <span class="bge-financing-label">Finanzierungslücke:</span>
-        <div class="bge-financing-track"><div class="bge-financing-fill" id="bge-fin-fill" style="width:0%"></div></div>
-        <span class="bge-financing-pct" id="bge-fin-pct">—</span>
-      </div>
-      <div class="bge-source-note">Quellen: RWI 2024 · DIW Pilotprojekt Grundeinkommen 2021–2024 · ifo Mikrosimulation (Blömer/Peichl 2021) · ZEW Heim et al.</div>
-    </div>
-
-    <div class="warning-box" id="warnbox" style="display:none">
-      <strong>Hinweis</strong>
-      <span id="warntext"></span>
-    </div>
-
-    <!-- CHALLENGES -->
-    <div class="panel" id="challenges-panel">
-      <h2>Tages- · Wochen- · Monats-Challenge</h2>
-      <div class="panel-sub">Täglich neue Ziele — für alle gleich · Fortschritt wird live berechnet</div>
-      <div class="challenge-grid" id="challenges-grid" style="margin-top:16px"></div>
-    </div>
-
-    <!-- WIRTSCHAFTLICHE WIRKUNGSANALYSE -->
-    <details class="panel panel-collapsible" data-mod="wirk">
-      <summary>
-        <div class="summary-left">
-          <div>
-            <h2>Wirtschaftliche Wirkungsanalyse</h2>
-            <div class="panel-sub">Fiskalmultiplikator · Automatische Stabilisatoren · Dynamisches Scoring</div>
-          </div>
-        </div>
-        <span class="summary-chevron">▼</span>
-      </summary>
-      <div class="panel-body">
-        <div class="bars" id="wirk_bars" style="margin-top:16px"></div>
-        <p style="font-size:11px;color:var(--muted);margin-top:10px;font-style:italic;">BIP-Impuls: Saldoänderung × 0,65 (kurzfristiger Steuer-/Transfermultiplikator nach Gechert 2015). Auto-Stabilisatoren: Ø METR D1–D4 — DE-Benchmark ~48 % Dämpfung (Dolls et al. 2020). Dyn. Scoring: Verhaltensbedingte Aufkommensreaktion (Gruber/Saez 2002 · Neumeier/SVR 2025). Quellen: Gechert (2015) Oxford Economic Papers · Dolls et al. 2020 · Elmendorf/Hubbard/Williams 2024</p>
-      </div>
-    </details>
-
-    <!-- EINNAHMEN NACH STEUERART -->
-    <div class="panel" data-mod="einnahmen">
-      <h2>Einnahmen nach Steuerart</h2>
-      <div class="panel-sub">in Mrd. € / Jahr · Gesamtstaat inkl. Sozialversicherung</div>
-      <div class="bars" id="revenue_bars"></div>
-    </div>
-
-    <div class="two-col" data-mod="haushalt">
-      <!-- HAUSHALTSWIRKUNG -->
-      <div class="panel">
-        <h2>Wer gewinnt, wer verliert</h2>
-        <div class="panel-sub">Verändertes Netto pro Haushalt vs. Status Quo 2025 · €/Jahr</div>
-        <details class="dezil-legend">
-          <summary>Dezile — wer ist wer? <span class="dezil-legend-hint">aufklappen</span></summary>
-          <div class="dezil-legend-body">
-            <div class="dezil-legend-grid">
-              <span class="dlg-head">Dezil</span><span class="dlg-head">∅ Brutto/Monat</span><span class="dlg-head">Einkommensgruppe</span>
-              <span>D1</span><span>~1.170 €</span><span>unterste 10 %</span>
-              <span>D2</span><span>~1.750 €</span><span>10–20 %</span>
-              <span>D3</span><span>~2.250 €</span><span>20–30 %</span>
-              <span>D4</span><span>~2.750 €</span><span>30–40 %</span>
-              <span>D5</span><span>~3.330 €</span><span>40–50 % · Median</span>
-              <span>D6</span><span>~4.000 €</span><span>50–60 %</span>
-              <span>D7</span><span>~4.830 €</span><span>60–70 %</span>
-              <span>D8</span><span>~6.000 €</span><span>70–80 %</span>
-              <span>D9</span><span>~7.920 €</span><span>80–90 %</span>
-              <span>D10a</span><span>~10.420 €</span><span>90–95 %</span>
-              <span>D10b</span><span>~18.330 €</span><span>95–99 %</span>
-              <span>D10c</span><span>~58.330 €</span><span>Top 1 %</span>
-            </div>
-            <p class="dezil-legend-note">∅ Bruttoeinkommen im Modell (SOEP v40). D10 ist in drei Gruppen aufgespalten: P90–95, P95–99 und Top 1 %.</p>
-          </div>
-        </details>
-        <div class="divergent-chart" id="household_chart"></div>
-      </div>
-
-      <!-- VERTEILUNGSKENNZAHLEN -->
-      <div class="panel">
-        <h2>Verteilungskennzahlen</h2>
-        <div class="panel-sub">Ungleichheit nach Steuern und Transfers</div>
-        <div class="bars" id="distrib_bars"></div>
-      </div>
-    </div>
-
-    <div class="two-col" data-mod="belastung" style="display:none">
-      <!-- STEUERBELASTUNG JE DEZIL -->
-      <div class="panel">
-        <h2>Gesamtbelastung pro Dezil</h2>
-        <div class="panel-sub">Steuern + SV-Beiträge − Transfers, in % des Bruttoeinkommens</div>
-        <div class="bars" id="burden_bars"></div>
-      </div>
-
-      <!-- VERHALTENSEFFEKTE -->
-      <div class="panel">
-        <h2>Geschätzte Verhaltenseffekte</h2>
-        <div class="panel-sub">Index 100 = Status Quo · Elastizitäten aus empir. Literatur</div>
-        <div class="bars" id="behavior_bars"></div>
-      </div>
-    </div>
-
-    <!-- EST-TARIFKURVE -->
-    <div class="panel" data-mod="est_kurve" style="display:none">
-      <h2>Einkommensteuer-Tarifkurve</h2>
-      <div class="panel-sub">Grenz- und Effektivsteuersatz nach aktuellem Tarif · nur ESt (ohne SV)</div>
-      <div id="est_kurve"></div>
-    </div>
-
-    <!-- LAFFER-KURVE -->
-    <div class="panel" data-mod="laffer" style="display:none">
-      <h2>Laffer-Kurve</h2>
-      <div class="panel-sub">Gesamteinnahmen vs. Spitzensteuersatz (Zone 5) · alle anderen Parameter wie eingestellt · Top-1-%-Gruppe mit Pareto-Rand (Annahme a = 1,6) und Verhaltensreaktion</div>
-      <div id="laffer_chart"></div>
-      <p style="font-size:11px;color:var(--muted);margin-top:10px;font-style:italic;">Das Aufkommensmaximum ist kein optimaler Steuersatz: Verteilungsziele und Wohlfahrtsgewichte sind nicht berücksichtigt. Das Maximum hängt stark von der angenommenen Elastizität und dem Pareto-Parameter ab. Für Deutschland mit Splitting ermitteln Bach/Corneo/Steiner (2012) einen optimalen Spitzensatz von rund 2/3. Quellen: Saez (2001), Diamond/Saez (2011), Piketty/Saez/Stantcheva (2014), Bach/Corneo/Steiner (2012).</p>
-    </div>
-
-    <div class="two-col" data-mod="metr" style="display:none">
-      <!-- METR -->
-      <div class="panel">
-        <h2>Grenzabgabensatz (METR) je Dezil</h2>
-        <div class="panel-sub">ESt-Grenzsteuersatz + SV (AN) + Transfer-Entzug — zeigt Arbeitsanreize</div>
-        <div class="bars" id="metr_bars"></div>
-        <p style="font-size:11px;color:var(--muted);margin-top:12px;font-style:italic;">D1–D2: Bürgergeld-Anrechnung (§ 11b SGB II) erhöht METR deutlich. Hoher METR = schwacher Anreiz, mehr zu arbeiten.</p>
-      </div>
-
-      <!-- EINKOMMENSVERTEILUNG VISUALISIERUNG -->
-      <div class="panel">
-        <h2>Einkommensverteilung nach Dezil</h2>
-        <div class="panel-sub">Netto-Einkommen pro Haushalt · mit Armutsgrenze (60 % Median)</div>
-        <div id="income_dist_chart"></div>
-      </div>
-    </div>
-
-    <!-- RENTEN & GKV PANEL — display controlled by renderRenten(), no data-mod -->
-    <div class="panel" id="renten-panel">
-      <h2>Rentenreform · Generationenkapital &amp; GKV</h2>
-      <div class="panel-sub">Historische Was-wäre-wenn-Analyse · Beitragssatzprojektion 2025–2045 · GKV-Strukturreformen</div>
-      <div id="renten_kpis" class="kpi-grid" style="margin-bottom:16px;border:none;background:transparent;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"></div>
-      <div class="two-col" style="margin-top:8px;">
-        <div>
-          <div style="font-family:'DM Mono',monospace;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:8px;">Kapitalstockaufbau (Mrd. €)</div>
-          <div id="kapitalstock_chart"></div>
-        </div>
-        <div>
-          <div style="font-family:'DM Mono',monospace;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:8px;">RV-Beitragssatz Projektion 2025–2045 (%)</div>
-          <div id="beitrag_proj_chart"></div>
+      <div id="vergleich-an" hidden>
+        <dl class="vergleich-tafel">
+          <dt><span class="marke-ab ist-a">A</span></dt><dd class="vergleich-name" id="a-name"></dd><dd id="a-kasse"></dd>
+          <dt><span class="marke-ab ist-b">B</span></dt><dd class="vergleich-name" id="b-name"></dd><dd id="b-kasse"></dd>
+        </dl>
+        <div class="reihe-knoepfe">
+          <button type="button" class="knopf-text" id="a-laden">Zurück zu A</button>
+          <button type="button" class="knopf-text" id="a-neu">B als neue A festhalten</button>
+          <button type="button" class="knopf-text" id="a-weg">Vergleich beenden</button>
         </div>
       </div>
-      <div id="gkv_panel" style="margin-top:20px;"></div>
-    </div>
-
-    <!-- SCHULDENQUOTENPFAD -->
-    <div class="panel" data-mod="schulden" style="display:none">
-      <h2>Schuldenquotenpfad 2025–2045</h2>
-      <div class="panel-sub">Projektion bei konstantem Primärsaldo · Maastricht-Grenze 60 % · BIP-Wachstum 1,5 % nominal</div>
-      <div id="schulden_pfad_chart"></div>
-    </div>
-
-    <button type="button" class="mod-add-btn mod-add-result" id="mod-add-result-btn" aria-haspopup="dialog">
-      <span aria-hidden="true">+</span> Darstellung hinzufügen
-    </button>
-
-
-    <!-- ZUKUNFTSSIMULATION -->
-    <div class="panel" id="zukunft-panel">
-      <h2>Zukunftssimulation 2026–2045</h2>
-      <div class="panel-sub">5 Perioden à 4 Jahre · Demografiewandel · BIP-Dynamik · CO₂-Pfad · Schuldenfortschreibung</div>
-
-      <!-- Szenario-Picker -->
-      <div id="zukunft-szenarien" class="zukunft-szenarien-grid"></div>
-
-      <!-- Perioden-Timeline -->
-      <div class="perioden-timeline" id="perioden-timeline">
-        <button class="perioden-tab active" data-periode="0">2026–2029</button>
-        <button class="perioden-tab" data-periode="1">2030–2033</button>
-        <button class="perioden-tab" data-periode="2">2034–2037</button>
-        <button class="perioden-tab" data-periode="3">2038–2041</button>
-        <button class="perioden-tab" data-periode="4">2042–2045</button>
-      </div>
-      <div class="perioden-hint" id="perioden-hint">Passe die Regler für die aktive Periode an — Änderungen propagieren automatisch in die Folgeperioden.</div>
-
-      <!-- KPI-Zeitreihen -->
-      <div style="margin-top:16px;">
-        <div style="font-family:'DM Mono',monospace;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:8px;">Entwicklung über alle Perioden</div>
-        <div id="zeitreihe_chart"></div>
-        <p class="perioden-hint" id="klima-hinweis">Klimaschäden: Das Modell rechnet nur die Temperaturwirkung zusätzlicher bzw. vermiedener deutscher Emissionen (IPCC-TCRE, DICE-2023-Schadensfunktion). Sie ist so klein, dass sie das BIP praktisch nicht verändert — Klimaschäden hängen von den globalen Emissionen ab. Der Nutzen nationaler Klimapolitik als Beitrag zu globalen Minderungspfaden wird hier nicht abgebildet.</p>
-      </div>
-
-      <!-- Staatsausgaben je Periode -->
-      <details class="zukunft-ausgaben-details" style="margin-top:16px;">
-        <summary style="font-family:'DM Mono',monospace;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;">
-          <span id="ausgaben-chevron" style="transition:transform .2s;">▸</span> Staatsausgaben aktive Periode
-        </summary>
-        <div style="margin-top:10px;"><div id="staatsausgaben_chart"></div></div>
-      </details>
-    </div>
-
-    <!-- Wissenschafts-Kompass -->
-    <div class="panel" id="wissenschafts-panel">
-      <h2>Wissenschafts-Kompass</h2>
-      <div class="panel-sub">Welchem Reformlager entsprechen deine Einstellungen? · ifo/DIW/Zucman/Kirchhof</div>
-      <div id="wissenschafts_bars"></div>
-      <p id="wissenschafts_note" style="font-size:11px;color:var(--muted);margin-top:10px;font-style:italic;"></p>
-    </div>
-
-    <details class="panel rw-details" id="rw-details">
-      <summary>
-        Rechenweg &amp; Quellen
-        <span class="rw-hint">▸ aufklappen</span>
-      </summary>
-      <div class="rw-body" id="rw-body"></div>
-    </details>
-
-    <p class="footer-note">
-      Daten: Bundesfinanzministerium (Haushalt 2025, Steuerschätzung), Destatis, SOEP v40 (DIW), EU-SILC 2024, IW Verteilungsbericht 2025, BMF-Monatsbericht Januar 2026, BRH-Berichte zu Verwaltungskosten, IMF Article IV 2025. Elastizitäten: Saez/Chetty/Gruber (Labor), Kleven/Schultz (Kapital), EWI/DIW (CO₂), Neumeier/SVR 2025 (Investitionen). MwSt-Compliance-Abschlag: EU-Kommission / CASE VAT Gap 2024. Fiskalmultiplikator: ECB WP 1267 (Kirchner et al. 2010) · Bundesbank DP 28/2018. Automatische Stabilisatoren: Dolls/Fuest/Peichl (ECB Bulletin 2020). Das Modell arbeitet mit 10 Haushaltsdezilen + Unternehmenssektor und berücksichtigt statische Aufkommensänderung, Verhaltensreaktion, Verwaltungskosten und Fiskalmultiplikatoreffekte. Grenzen: keine regionale Differenzierung, vereinfachte Unternehmensseite, keine Konjunkturbereinigung im Schuldenbremsen-Indikator.
-    </p>
-
-  </main>
-</div>
-</div>
-
-<div id="tt-popup" class="tt-popup" hidden>
-  <span id="tt-title" class="tt-title"></span>
-  <span id="tt-text"></span>
-  <span id="tt-quelle" class="tt-quelle"></span>
-</div>
-
-
-<!-- CARD STYLE PICKER MODAL -->
-<div class="csp-backdrop" id="csp-modal" style="display:none" onclick="if(event.target===this)closeCardModal()">
-  <div class="csp-picker">
-    <div class="csp-head">
-      <span class="csp-title">Format & Stil wählen</span>
-      <button class="csp-close" onclick="closeCardModal()">✕</button>
-    </div>
-    <div class="csp-formats">
-      <button class="csp-fmt" onclick="pickCardStyle('landscape')">
-        <div class="csp-preview-wrap">
-          <div class="csp-preview csp-landscape" id="csp-prev-landscape"></div>
-        </div>
-        <div class="csp-fmt-name">Querformat</div>
-        <div class="csp-fmt-plat">Twitter · X<br>LinkedIn · Facebook</div>
-      </button>
-      <button class="csp-fmt" onclick="pickCardStyle('square')">
-        <div class="csp-preview-wrap">
-          <div class="csp-preview csp-square" id="csp-prev-square"></div>
-        </div>
-        <div class="csp-fmt-name">Quadrat</div>
-        <div class="csp-fmt-plat">Instagram · Facebook<br>1080 × 1080</div>
-      </button>
-      <button class="csp-fmt" onclick="pickCardStyle('story')">
-        <div class="csp-preview-wrap">
-          <div class="csp-preview csp-story" id="csp-prev-story"></div>
-        </div>
-        <div class="csp-fmt-name">Story</div>
-        <div class="csp-fmt-plat">Instagram Story<br>TikTok · Reels</div>
-      </button>
-    </div>
-    <hr class="csp-divider">
-    <div class="csp-theme-row">
-      <span class="csp-theme-label">Stil:</span>
-      <button class="csp-theme-btn active" id="csp-dark" onclick="setCardTheme('dark')">Dunkel</button>
-      <button class="csp-theme-btn" id="csp-light" onclick="setCardTheme('light')">Hell</button>
-      <span class="csp-hint">Klicke ein Format um sofort zu speichern</span>
-    </div>
+    </section>
   </div>
+
+  <footer class="fuss">
+    <p>Kassensturz ist ein privates Bildungsprojekt von Florian Aram Feuerriegel: parteiunabhängig, kein Verband, keine Förderung, keine Anmeldung, kein Tracking. Gerechnet wird mit Daten aus dem Bundeshaushalt 2026, dem SOEP und von Destatis.</p>
+    <nav class="fuss-links" aria-label="Weitere Seiten">
+      <a href="quellen.html">Quellen und Methode</a>
+      <a href="finanz.html">Finanztools</a>
+      <a href="mikro.html">Mikrolabor</a>
+      <a href="impressum.html">Impressum</a>
+    </nav>
+    <p style="margin-top:12px">Inhalte und Code stehen unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.</p>
+  </footer>
 </div>
 
-<!-- ONBOARDING OVERLAY -->
-<div class="onboarding-overlay" id="onboarding-overlay" style="display:none"
-     role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-  <div class="onboarding-card" tabindex="-1">
-    <div class="onboarding-eyebrow">Kassensturz · Haushaltsspiel Deutschland</div>
-    <div class="onboarding-title" id="onboarding-title">Du bist Finanzminister.<br><span id="onboarding-lage">—</span></div>
-    <div class="onboarding-sub">Was ist dein erster Zug? Wähle einen Ausgangspunkt — du kannst danach jeden Regler frei anpassen.</div>
-    <div class="onboarding-choices">
-      <button class="onboarding-choice" onclick="startWith('radikal')">
-        Reiche stärker besteuern — Umverteilung von oben nach unten
-        <span class="onboarding-choice-tag">Umverteilung</span>
-      </button>
-      <button class="onboarding-choice" onclick="startWith('kirchhof')">
-        Radikal vereinfachen — Flat Tax, nur 4 Steuerarten
-        <span class="onboarding-choice-tag">Vereinfachung</span>
-      </button>
-      <button class="onboarding-choice" onclick="startWith('synthetisch')">
-        Synthetisch progressiv — Kapital wie Arbeit besteuern
-        <span class="onboarding-choice-tag">Reform</span>
-      </button>
-      <button class="onboarding-choice" onclick="startWith('nordisch')">
-        Nordisches Modell — hohe MwSt, niedrige Unternehmensteuer
-        <span class="onboarding-choice-tag">Skandinavien</span>
-      </button>
-    </div>
-    <button class="onboarding-skip" onclick="closeOnboarding()">Lieber selbst erkunden →</button>
-    <p class="onboarding-independence">Privates Bildungsprojekt von Florian Aram Feuerriegel · parteiunabhängig, kein Verband, keine Förderung · Daten: Bundeshaushalt 2026, SOEP v40, Destatis · <a href="quellen.html">alle Quellen</a></p>
+<div class="teilen-feld" id="teilen-feld" role="dialog" aria-labelledby="t-teilen" popover>
+  <h2 id="t-teilen">Diese Reform teilen</h2>
+  <div id="teilen-vorschau"></div>
+  <label class="unsichtbar" for="teilen-link">Link zu dieser Einstellung</label>
+  <input type="text" class="regler-zahl" id="teilen-link" readonly style="width:100%;text-align:left">
+  <div class="reihe-knoepfe">
+    <button type="button" class="knopf-voll" id="link-kopieren">Link kopieren</button>
+    <a class="knopf-voll" id="bild-laden" download="kassensturz.png" href="#">Bild speichern</a>
+    <button type="button" class="knopf-text" id="teilen-zu">Schließen</button>
   </div>
+  <p class="meldung" id="teilen-meldung" role="status"></p>
 </div>
 
-<!-- SLIDER TOOLTIP -->
-<div class="slider-tooltip" id="slider-tooltip"></div>
-
-<!-- MODUL-PICKER OVERLAY -->
-<div class="mod-overlay" id="mod-overlay">
-  <div class="mod-drawer">
-    <div class="mod-drawer-head">
-      <div>
-        <div class="mod-drawer-title" id="mod-drawer-title">Module hinzufügen</div>
-        <div class="mod-drawer-sub" id="mod-drawer-sub">Wähle was du zur Simulation hinzufügen möchtest</div>
-      </div>
-      <button class="mod-drawer-close" id="mod-drawer-close-btn">✕</button>
-    </div>
-    <div class="mod-grid" id="mod-grid"></div>
-  </div>
-</div>
-
-<script type="module" src="js/haushaltsspiel.js"></script>
+<p class="unsichtbar" id="ansage" aria-live="polite"></p>
 </body>
 </html>
