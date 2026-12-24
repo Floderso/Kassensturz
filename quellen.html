@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Alle verwendeten Quellen und Daten der Kassensturz-Simulatoren: Bundeshaushalt 2025, SOEP v40, Destatis, BMF, DIW und mehr.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Kassensturz">
@@ -13,331 +13,121 @@
 <meta property="og:url" content="https://kassensturz.org/quellen.html">
 <meta property="og:site_name" content="Kassensturz">
 <meta property="og:locale" content="de_DE">
-<title>Quellenverzeichnis – Daten & Quellen | Kassensturz</title>
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/tokens.css">
-<style>
-  /* Palette, Typo, Fokus und Nav: css/tokens.css.
-     Hier nur die Datenreihen-Akzente dieser Seite. */
-  :root {
-    --accent2: #1e5f3a;
-    --accent3: #2a4d7a;
-  }
-  body { padding: 0 16px 80px; }
-  .wrap { max-width: 1080px; margin: 0 auto; }
-
-  /* NAV */
-
-  /* HEADER */
-  h1 {
-    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
-    letter-spacing: -0.02em; line-height: 1.0;
-    margin-bottom: 6px; border-bottom: 2px solid var(--rule);
-    padding-bottom: 16px;
-  }
-  h1 em { font-style: italic; color: var(--accent); }
-  .eyebrow {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    text-transform: uppercase; letter-spacing: 0.14em;
-    color: var(--muted); margin-bottom: 24px; margin-top: 8px;
-  }
-  .intro { font-size: 14px; color: var(--muted); max-width: 680px;
-    margin-bottom: 32px; font-style: italic; }
-
-  /* STATS BAR */
-  .stats-bar {
-    display: flex; flex-wrap: wrap; gap: 12px;
-    margin-bottom: 28px;
-    padding: 14px 18px;
-    background: var(--paper);
-    border: 1px solid rgba(42,39,32,0.15);
-    border-left: 3px solid var(--accent);
-  }
-  .stat-item { font-family: var(--ff-mono); font-size: 11px; }
-  .stat-num { font-size: 20px; font-family: 'Fraunces', Georgia, serif;
-    font-weight: 800; margin-right: 4px; }
-  .stat-num.a { color: var(--accent); }
-  .stat-num.b { color: var(--accent3); }
-  .stat-num.c { color: var(--accent2); }
-  .stat-num.d { color: var(--muted); }
-  /* Reine Dekoration: per aria-hidden aus dem A11y-Baum, deshalb ohne
-     Kontrastanforderung — trotzdem sichtbar genug zum Trennen. */
-  .stat-sep { color: var(--border); margin: 0 6px; }
-
-  /* TOOLBAR */
-  .toolbar {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    margin-bottom: 24px; align-items: center;
-  }
-  .search-wrap {
-    flex: 1; min-width: 220px;
-    position: relative;
-  }
-  .search-wrap input {
-    width: 100%;
-    font-family: var(--ff-mono); font-size: 12px;
-    padding: 9px 12px 9px 32px;
-    border: 1px solid var(--rule);
-    background: var(--paper); color: var(--ink);
-    outline: none;
-  }
-  .search-wrap input::placeholder { color: var(--muted); }
-  .search-icon {
-    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-    font-size: 13px; color: var(--muted); pointer-events: none;
-  }
-  .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    text-transform: uppercase; letter-spacing: 0.1em;
-    padding: 5px 10px; border: 1px solid var(--rule);
-    background: transparent; color: var(--muted);
-    cursor: pointer; transition: all 0.15s;
-  }
-  .chip:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .chip.active-all   { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .chip.active-a     { background: var(--accent);  color: var(--paper); border-color: var(--accent); }
-  .chip.active-b     { background: var(--accent3); color: var(--paper); border-color: var(--accent3); }
-  .chip.active-c     { background: var(--accent2); color: var(--paper); border-color: var(--accent2); }
-  .chip.active-d     { background: var(--muted);   color: var(--paper); border-color: var(--muted); }
-
-  /* SECTION HEADERS */
-  .section-head {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    text-transform: uppercase; letter-spacing: 0.16em; font-weight: 600;
-    color: var(--muted); margin: 36px 0 14px;
-    padding-bottom: 6px; border-bottom: 1px solid var(--rule);
-    display: flex; justify-content: space-between; align-items: baseline;
-  }
-  .section-count {
-    font-size: var(--fs-micro); color: var(--muted); font-weight: 400;
-  }
-
-  /* SOURCE CARDS */
-  .src-grid { display: flex; flex-direction: column; gap: 0; }
-  .src-card {
-    background: var(--paper);
-    border: 1px solid rgba(42,39,32,0.12);
-    border-left: 3px solid transparent;
-    padding: 14px 16px;
-    margin-bottom: 6px;
-    transition: border-color 0.15s;
-  }
-  .src-card:hover { border-left-color: var(--accent); }
-  .src-card[data-typ="akademisch"] { --badge-bg: var(--accent); --badge-col: #fbf9f4; }
-  .src-card[data-typ="bericht"]    { --badge-bg: var(--accent3); --badge-col: #fbf9f4; }
-  .src-card[data-typ="statistik"]  { --badge-bg: var(--accent2); --badge-col: #fbf9f4; }
-  .src-card[data-typ="recht"]      { --badge-bg: var(--muted);   --badge-col: #fbf9f4; }
-
-  .src-top {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
-    flex-wrap: wrap;
-  }
-  .src-id {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    color: var(--muted); letter-spacing: 0.08em;
-  }
-  .src-badge {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    text-transform: uppercase; letter-spacing: 0.1em;
-    background: var(--badge-bg); color: var(--badge-col);
-    padding: 2px 6px;
-  }
-  .src-year {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    color: var(--muted); margin-left: auto;
-  }
-  .src-author {
-    font-size: 13px; font-weight: 600; margin-bottom: 2px; color: var(--ink);
-  }
-  .src-title {
-    font-size: 13px; font-style: italic; color: var(--ink);
-    margin-bottom: 2px;
-  }
-  .src-journal {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    color: var(--muted); margin-bottom: 6px;
-  }
-  .src-doi {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    color: var(--accent); text-decoration: none;
-  }
-  .src-doi:hover { text-decoration: underline; }
-  .src-used {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    color: var(--ink); background: rgba(42,39,32,0.05);
-    border-left: 2px solid var(--badge-bg);
-    padding: 5px 8px; margin-top: 6px;
-    line-height: 1.5;
-  }
-  .src-used::before { content: '▸ '; color: var(--muted); }
-
-  .hidden { display: none !important; }
-
-  /* NO RESULTS */
-  .no-results {
-    font-family: var(--ff-mono); font-size: 12px;
-    color: var(--muted); padding: 32px 0; text-align: center;
-    display: none;
-  }
-
-  /* FOOTER */
-  .foot-note {
-    font-family: var(--ff-mono); font-size: var(--fs-micro);
-    color: var(--muted-strong); margin-top: 40px;
-    border-top: 1px solid rgba(42,39,32,0.1); padding-top: 16px;
-  }
-
-  @media (max-width: 600px) {
-    .stats-bar { gap: 8px; }
-    .src-year { margin-left: 0; width: 100%; }
-  }
-</style>
+<title>Quellenverzeichnis – Daten &amp; Quellen | Kassensturz</title>
+<meta name="theme-color" content="#7CC0EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237CC0EA'/%3E%3Crect x='15' y='4' width='2' height='24' fill='%230F2C45'/%3E%3Crect x='17' y='8' width='10' height='5' fill='%231F7A4A'/%3E%3Crect x='17' y='15' width='6' height='5' fill='%231F7A4A'/%3E%3Crect x='7' y='22' width='8' height='5' fill='%23D9741C'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/start.css">
+<link rel="stylesheet" href="css/seiten.css">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-<nav class="site-nav-bar">
-  <div class="site-nav-bar-inner">
-    <a href="index.html" class="nav-logo">Kassensturz</a>
-    <a href="index.html" class="nav-link">Haushaltsspiel</a>
-    <a href="finanz.html" class="nav-link">Finanztools</a>
-    <a href="mikro.html" class="nav-link">Mikrolabor</a>
-    <a href="quellen.html" class="nav-link active">Quellen</a>
-    <a href="impressum.html" class="nav-link">Impressum</a>
-  </div>
-</nav>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
 
-<div class="wrap" id="main-content">
-  <h1>Quellen&shy;<em>verzeichnis</em></h1>
-  <div class="eyebrow">Literatur, Datenbasis und Rechtsquellen des Kassensturz-Modells</div>
-  <p class="intro">
-    Alle akademischen Studien, Berichte, Statistiken und Rechtsquellen, auf die das Modell zurückgreift —
-    nach Kategorie geordnet, mit Verwendungsnachweis. Filterbar und durchsuchbar.
-  </p>
-
-  <div class="stats-bar" id="stats-bar">
-    <div class="stat-item"><span class="stat-num a" id="cnt-a">—</span> Akademische Studien</div>
-    <span class="stat-sep" aria-hidden="true">|</span>
-    <div class="stat-item"><span class="stat-num b" id="cnt-b">—</span> Berichte &amp; Gutachten</div>
-    <span class="stat-sep" aria-hidden="true">|</span>
-    <div class="stat-item"><span class="stat-num c" id="cnt-c">—</span> Statistiken &amp; Daten</div>
-    <span class="stat-sep" aria-hidden="true">|</span>
-    <div class="stat-item"><span class="stat-num d" id="cnt-d">—</span> Rechtliche Quellen</div>
-  </div>
-
-  <div class="toolbar">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="search" placeholder="Autor, Titel, Journal, Verwendung …" autocomplete="off">
+<header class="band ist-seite">
+  <div class="band-mitte">
+    <div class="band-zeile">
+      <a class="marke" href="./">Kassensturz</a>
+      <nav class="seiten-nav" aria-label="Seiten">
+      <a href="./">Steuerreform</a>
+      <a href="finanz.html">Finanztools</a>
+      <a href="mikro.html">Mikrolabor</a>
+      <a href="quellen.html" aria-current="page">Quellen</a>
+      </nav>
     </div>
-    <div class="filter-chips">
-      <button class="chip active-all" data-filter="alle">Alle</button>
-      <button class="chip" data-filter="akademisch">Studien</button>
-      <button class="chip" data-filter="bericht">Berichte</button>
-      <button class="chip" data-filter="statistik">Statistiken</button>
-      <button class="chip" data-filter="recht">Recht</button>
+    <h1>Quellenverzeichnis</h1>
+    <p class="band-text">Alle akademischen Studien, Berichte, Statistiken und Rechtsquellen, auf die das Modell zurückgreift, mit Verwendungsnachweis.</p>
+  </div>
+</header>
+
+<main class="seite" id="inhalt" tabindex="-1">
+  <div class="suchzeile">
+    <div class="suchfeld">
+      <label for="suche">Quellen durchsuchen</label>
+      <input type="search" id="suche" placeholder="Autor, Titel, Journal, Verwendung" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="text-reiter" role="group" aria-label="Art der Quelle" id="filter">
+      <button type="button" data-filter="alle" aria-pressed="true">Alle <span class="anzahl"></span></button>
+      <button type="button" data-filter="akademisch" aria-pressed="false">Studien <span class="anzahl"></span></button>
+      <button type="button" data-filter="bericht" aria-pressed="false">Berichte <span class="anzahl"></span></button>
+      <button type="button" data-filter="statistik" aria-pressed="false">Statistiken <span class="anzahl"></span></button>
+      <button type="button" data-filter="recht" aria-pressed="false">Recht <span class="anzahl"></span></button>
     </div>
   </div>
+  <p class="treffer" id="treffer" role="status"></p>
+  <div id="liste"></div>
+  <noscript><p>Das Verzeichnis wird mit JavaScript aufgebaut. Die Quellen stehen auch in <a href="js/quellen.js">js/quellen.js</a>.</p></noscript>
 
-  <div id="src-container"></div>
-  <div class="no-results" id="no-results">Keine Quellen gefunden. Suchbegriff anpassen.</div>
-
-  <p class="foot-note">
-    Stand: September 2026 · Quellenverzeichnis wird mit dem Modell gepflegt (js/quellen.js) ·
-    Hinweis auf fehlende oder fehlerhafte Angaben: <a href="mailto:info@kassensturz.org" style="color:var(--accent);">info@kassensturz.org</a>
-  </p>
-</div>
+  <footer class="fuss">
+    <p>Stand: September 2026. Das Quellenverzeichnis wird mit dem Modell gepflegt (js/quellen.js). Hinweis auf fehlende oder fehlerhafte Angaben: <a href="mailto:info@kassensturz.org">info@kassensturz.org</a></p>
+    <nav class="fuss-links" aria-label="Weitere Seiten">
+      <a href="./">Steuerreform durchrechnen</a>
+      <a href="finanz.html">Finanztools</a>
+      <a href="mikro.html">Mikrolabor</a>
+      <a href="quellen.html">Quellen und Methode</a>
+      <a href="impressum.html">Impressum</a>
+    </nav>
+    <p style="margin-top:12px">Inhalte und Code stehen unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.</p>
+  </footer>
+</main>
 
 <script type="module">
 import { QUELLEN } from './js/quellen.js';
 
-/* ────────────────────── RENDER ────────────────────── */
+const TEILE = {
+  akademisch: 'Akademische Studien',
+  bericht: 'Berichte, Gutachten und institutionelle Publikationen',
+  statistik: 'Amtliche Statistiken und Datensätze',
+  recht: 'Rechtliche Quellen (Gesetze und Urteile)',
+};
+const $ = s => document.querySelector(s);
+const knoepfe = [...document.querySelectorAll('#filter button')];
+let filter = 'alle';
 
-const TYP_LABEL = { akademisch:'Studie', bericht:'Bericht', statistik:'Statistik', recht:'Recht' };
-const TYP_CHIP  = { akademisch:'active-a', bericht:'active-b', statistik:'active-c', recht:'active-d' };
+function passt(s, q) {
+  return !q || [s.autor, s.titel, s.quelle, s.verwendet, s.id].join(' ').toLowerCase().includes(q);
+}
 
-let currentFilter = 'alle';
-let currentSearch = '';
+function zeile(s) {
+  const doi = s.doi ? ` · <a href="https://doi.org/${s.doi}" target="_blank" rel="noopener">doi:${s.doi}</a>` : '';
+  const jahr = s.jahr ? ` (${s.jahr})` : '';
+  return `<li class="quelle" id="${s.id}">
+    <p class="kennung"><a href="#${s.id}" aria-label="Link zu Quelle ${s.id}">${s.id}</a></p>
+    <div>
+      <h3>${s.titel}</h3>
+      <p>${s.autor ? s.autor + jahr : 'Jahr: ' + s.jahr}</p>
+      <p class="fund">${s.quelle}${doi}</p>
+    </div>
+    <p class="nutzen">${s.verwendet}</p>
+  </li>`;
+}
 
-function renderAll() {
-  const container = document.getElementById('src-container');
-  const noRes     = document.getElementById('no-results');
-  const q = currentSearch.toLowerCase();
-
-  // Group by typ in display order
-  const ORDER = ['akademisch','bericht','statistik','recht'];
-  const HEADS = {
-    akademisch: 'I · Akademische Studien',
-    bericht:    'II · Berichte, Gutachten &amp; Institutionelle Publikationen',
-    statistik:  'III · Amtliche Statistiken &amp; Datensätze',
-    recht:      'IV · Rechtliche Quellen (Gesetze &amp; Urteile)'
-  };
-
-  let html = '';
-  let totalVisible = 0;
-
-  for (const typ of ORDER) {
-    if (currentFilter !== 'alle' && currentFilter !== typ) continue;
-    const items = QUELLEN.filter(src => {
-      if (src.typ !== typ) return false;
-      if (!q) return true;
-      return [src.autor, src.titel, src.quelle, src.verwendet, src.id].join(' ').toLowerCase().includes(q);
-    });
-    if (items.length === 0) continue;
-    totalVisible += items.length;
-
-    html += `<div class="section-head">${HEADS[typ]}<span class="section-count">${items.length} Quellen</span></div>`;
-    html += '<div class="src-grid">';
-    for (const s of items) {
-      const doi = s.doi
-        ? `<a class="src-doi" href="https://doi.org/${s.doi}" target="_blank" rel="noopener">doi:${s.doi}</a>`
-        : '';
-      html += `
-      <div class="src-card" data-typ="${s.typ}">
-        <div class="src-top">
-          <span class="src-id">${s.id}</span>
-          <span class="src-badge">${TYP_LABEL[s.typ]}</span>
-          <span class="src-year">${s.jahr}</span>
-        </div>
-        ${s.autor ? `<div class="src-author">${s.autor}</div>` : ''}
-        <div class="src-title">„${s.titel}"</div>
-        <div class="src-journal">${s.quelle}${doi ? ' · '+doi : ''}</div>
-        <div class="src-used">${s.verwendet}</div>
-      </div>`;
-    }
-    html += '</div>';
+function zeichne() {
+  const q = $('#suche').value.trim().toLowerCase();
+  const treffer = QUELLEN.filter(s => passt(s, q));
+  for (const k of knoepfe) {
+    const f = k.dataset.filter;
+    k.setAttribute('aria-pressed', String(f === filter));
+    k.querySelector('.anzahl').textContent = treffer.filter(s => f === 'alle' || s.typ === f).length;
   }
-
-  container.innerHTML = html;
-  noRes.style.display = totalVisible === 0 ? 'block' : 'none';
+  let html = '', zahl = 0;
+  for (const [typ, name] of Object.entries(TEILE)) {
+    if (filter !== 'alle' && filter !== typ) continue;
+    const teil = treffer.filter(s => s.typ === typ);
+    if (!teil.length) continue;
+    zahl += teil.length;
+    html += `<section class="quellen-teil"><h2>${name}</h2><ol>${teil.map(zeile).join('')}</ol></section>`;
+  }
+  $('#liste').innerHTML = html;
+  $('#treffer').textContent = zahl === 0 ? 'Keine Quellen gefunden. Versuch einen kürzeren Suchbegriff oder „Alle“.'
+    : zahl === 1 ? '1 Quelle' : `${zahl} Quellen`;
 }
 
-function updateCounters() {
-  document.getElementById('cnt-a').textContent = QUELLEN.filter(s=>s.typ==='akademisch').length;
-  document.getElementById('cnt-b').textContent = QUELLEN.filter(s=>s.typ==='bericht').length;
-  document.getElementById('cnt-c').textContent = QUELLEN.filter(s=>s.typ==='statistik').length;
-  document.getElementById('cnt-d').textContent = QUELLEN.filter(s=>s.typ==='recht').length;
-}
+knoepfe.forEach(k => k.addEventListener('click', () => { filter = k.dataset.filter; zeichne(); }));
+$('#suche').addEventListener('input', zeichne);
+zeichne();
 
-// Filter chips
-document.querySelectorAll('.chip').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(b => b.className = 'chip');
-    currentFilter = btn.dataset.filter;
-    if (currentFilter === 'alle') btn.className = 'chip active-all';
-    else btn.className = 'chip ' + TYP_CHIP[currentFilter];
-    renderAll();
-  });
-});
-
-// Search
-document.getElementById('search').addEventListener('input', e => {
-  currentSearch = e.target.value;
-  renderAll();
-});
-
-updateCounters();
-renderAll();
+// Verweise wie quellen.html#A40: Die Liste entsteht erst hier, darum selbst hinspringen.
+if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'center' });
 </script>
 </body>
 </html>

@@ -2,82 +2,36 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://kassensturz.org/impressum.html">
 <title>Impressum | Kassensturz</title>
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/tokens.css">
-<style>
-  /* Palette, Typo, Fokus und Nav: css/tokens.css. */
-  body { padding: 0 16px 80px; }
-  .wrap { max-width: 720px; margin: 0 auto; }
-
-  h1 {
-    font-size: 36px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 6px;
-    border-bottom: 2px solid var(--rule);
-    padding-bottom: 16px;
-  }
-  .eyebrow {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-    margin-bottom: 32px;
-    margin-top: 8px;
-  }
-  h2 {
-    font-family: var(--ff-mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.13em;
-    color: var(--muted);
-    margin: 32px 0 8px;
-  }
-  p { margin-bottom: 8px; font-size: 14px; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .placeholder {
-    background: rgba(194,65,12,0.08);
-    border: 1px dashed rgba(194,65,12,0.4);
-    padding: 2px 6px;
-    font-style: italic;
-    color: var(--accent);
-    font-size: 13px;
-  }
-  .hint {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    color: var(--muted);
-    background: rgba(42,39,32,0.05);
-    border-left: 2px solid var(--accent);
-    padding: 10px 14px;
-    margin: 24px 0;
-    line-height: 1.6;
-  }
-</style>
+<meta name="theme-color" content="#7CC0EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237CC0EA'/%3E%3Crect x='15' y='4' width='2' height='24' fill='%230F2C45'/%3E%3Crect x='17' y='8' width='10' height='5' fill='%231F7A4A'/%3E%3Crect x='17' y='15' width='6' height='5' fill='%231F7A4A'/%3E%3Crect x='7' y='22' width='8' height='5' fill='%23D9741C'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/start.css">
+<link rel="stylesheet" href="css/seiten.css">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-<nav class="site-nav-bar">
-  <div class="site-nav-bar-inner">
-    <a href="index.html" class="nav-logo">Kassensturz</a>
-    <a href="index.html" class="nav-link">Haushaltsspiel</a>
-    <a href="finanz.html" class="nav-link">Finanztools</a>
-    <a href="mikro.html" class="nav-link">Mikrolabor</a>
-    <a href="quellen.html" class="nav-link">Quellen</a>
-    <a href="impressum.html" class="nav-link active">Impressum</a>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="band ist-seite">
+  <div class="band-mitte">
+    <div class="band-zeile">
+      <a class="marke" href="./">Kassensturz</a>
+      <nav class="seiten-nav" aria-label="Seiten">
+      <a href="./">Steuerreform</a>
+      <a href="finanz.html">Finanztools</a>
+      <a href="mikro.html">Mikrolabor</a>
+      <a href="quellen.html">Quellen</a>
+      </nav>
+    </div>
+    <h1>Impressum</h1>
+    <p class="band-text">Angaben gemäß § 5 TMG</p>
   </div>
-</nav>
+</header>
 
-<div class="wrap" id="main-content">
-  <h1>Impressum</h1>
-  <div class="eyebrow">Angaben gemäß § 5 TMG</div>
-
+<main class="seite ist-text" id="inhalt" tabindex="-1">
   <h2>Verantwortlich</h2>
   <p>
     Florian Aram Feuerriegel
@@ -126,6 +80,17 @@
     Der Quellcode ist auf <a href="https://github.com/Floderso/kassensturz" target="_blank" rel="noopener">GitHub</a> verfügbar.
   </p>
 
-</div>
+  <footer class="fuss">
+    <p>Kassensturz ist ein privates, nicht kommerzielles Bildungsprojekt.</p>
+    <nav class="fuss-links" aria-label="Weitere Seiten">
+      <a href="./">Steuerreform durchrechnen</a>
+      <a href="finanz.html">Finanztools</a>
+      <a href="mikro.html">Mikrolabor</a>
+      <a href="quellen.html">Quellen und Methode</a>
+      <a href="impressum.html">Impressum</a>
+    </nav>
+    <p style="margin-top:12px">Inhalte und Code stehen unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.</p>
+  </footer>
+</main>
 </body>
 </html>
